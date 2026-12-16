@@ -395,7 +395,7 @@ def main():
     write("/build", app_page("/build", "Build | FWL Studios Shop", "Build", "build", loading).replace('<div id="build">', '<div id="build-live">'))
     sell_intro = """<div class="panel"><h2>Sell your Minecraft builds</h2><p>Join FWL Studios as a freelancer builder. Submit your spawns, hubs, arenas and maps, our team reviews them, and approved builds go live in the shop where server owners and creators buy them. You earn from every sale and get paid via PayPal.</p>
 <div class="ctas"><a class="btn gold" href="/account?mode=register&amp;next=/sell">Join as a freelancer</a><a class="btn line" href="/account?next=/sell">Log in</a></div></div>"""
-    rows = "".join(f'<tr><td><b>{esc(i["title"])}</b><div class="reason">{esc(i["note"])}</div></td><td><a href="/shop/category/{esc(i["category"])}">{esc(CATS[i["category"]][0])}</a></td>'
+    rows = "".join(f'<tr><td><b>{esc(i["title"])}</b><div class="fine" style="margin-top:4px">{esc(i["note"])}</div></td><td><a href="/shop/category/{esc(i["category"])}">{esc(CATS[i["category"]][0])}</a></td>'
                    f'<td>{esc(i["size"])}</td><td>{money(i["price"])}</td></tr>' for i in IDEAS)
     wanted = f"""<section class="panel" id="most-wanted" style="margin-top:28px"><h2>Most wanted Minecraft builds</h2>
 <p>These are the build types server owners buy most on Minecraft build marketplaces right now. Building one of these gives your listing the best chance to sell. Suggested prices are for the premade version; exclusive versions sell for more.</p>
