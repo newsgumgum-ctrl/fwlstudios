@@ -35,12 +35,18 @@ CATS = {
                  "Factions and lifesteal spawns with safe zones, warzones and outposts built for combat: clear borders, good cover and sightlines that make fights fun."),
     "arenas-pvp": ("Arenas & PvP", "PvP Arena", "Minecraft PvP Arenas for Sale",
                    "PvP, KitPvP, BoxPvP and duel arenas with balanced cover and themed decoration. Arena packs give you several maps at once for practice and minigame servers."),
+    "minigames": ("BedWars & Minigames", "Minigame Map", "Minecraft BedWars & Minigame Maps for Sale",
+                  "BedWars, SkyWars, KOTH, Hide & Seek and other minigame maps, sold one by one or in packs. Balanced islands and lanes, clear team colours and ready-to-paste schematics for minigame networks."),
+    "dungeons": ("Dungeons & Boss Arenas", "Dungeon", "Minecraft Dungeons & Boss Arenas for Sale",
+                 "Dungeons, boss rooms and boss arenas for RPG, MMO and survival servers, built for MythicMobs-style fights with clear entrances, arenas and loot rooms."),
     "rpg": ("RPG", "RPG Build", "Minecraft RPG Maps & Towns for Sale",
             "RPG towns, dungeons and quest hubs for roleplay and MMO servers, with details that make players explore."),
     "exploration": ("Exploration", "Exploration Map", "Minecraft Exploration Maps for Sale",
                     "Big worlds made to explore: custom terrain, hidden secrets and landmarks for survival servers, adventure maps and videos."),
     "floating-islands": ("Floating Islands", "Floating Island", "Minecraft Floating Island Builds for Sale",
                          "Floating islands for spawns, lobbies and skyblock servers, with custom organics, waterfalls and terrain underneath."),
+    "assets": ("Asset Packs", "Asset Pack", "Minecraft Asset Packs & Build Packs for Sale",
+               "Asset packs for builders: hundreds of ready-made trees, rocks, ruins, stalls, statues, interiors and seasonal props you paste with WorldEdit or FAWE to finish spawns and maps in hours instead of days."),
     "bundles": ("Bundles", "Bundle", "Minecraft Build Bundles",
                 "Several builds in one package at a discounted price. Perfect for server owners who want diverse environments, from spawns to minigame maps, in one purchase."),
     "free": ("Free Maps", "Free Map", "Free Minecraft Spawns & Maps",
@@ -48,7 +54,7 @@ CATS = {
 }
 THEMES = {"medieval": "Medieval", "fantasy": "Fantasy / Magic", "nature": "Nature", "sci-fi": "Sci-Fi / Space", "candy": "Candy / Sweet",
           "halloween": "Halloween", "christmas": "Snow / Christmas", "underwater": "Underwater", "oriental": "Oriental", "nether": "Nether",
-          "end": "End", "greek-roman": "Greek / Roman", "wild-west": "Wild West", "modern": "Modern / City", "multi": "Multi Theme"}
+          "end": "End", "greek-roman": "Greek / Roman", "wild-west": "Wild West", "modern": "Modern / City", "tropical": "Tropical / Island", "pirate": "Pirate", "multi": "Multi Theme"}
 VERSIONS = {"1.8": "Java 1.8+", "1.12": "Java 1.12+", "1.16": "Java 1.16+", "1.19": "Java 1.19+", "1.20": "Java 1.20+", "1.21": "Java 1.21+", "bedrock": "Bedrock"}
 
 SHOP_FAQ = [
@@ -316,9 +322,47 @@ def product_page(b, related):
                      extra_head='<meta property="product:price:amount" content="%.2f"><meta property="product:price:currency" content="USD">' % price)
 
 
-def app_page(path, title, h1, page, inner, index=False, desc="FWL Studios Minecraft build shop."):
-    body = f"""<main class="app"><h1 style="font-size:clamp(36px,5vw,58px);margin-bottom:20px">{esc(h1)}</h1><div id="{page}">{inner}</div></main>"""
+def app_page(path, title, h1, page, inner, index=False, desc="FWL Studios Minecraft build shop.", after=""):
+    body = f"""<main class="app"><h1 style="font-size:clamp(36px,5vw,58px);margin-bottom:20px">{esc(h1)}</h1><div id="{page}">{inner}</div>{after}</main>"""
     return doc(path, title, desc, body, page, index=index)
+
+
+# Most wanted builds: what sells best on Minecraft build marketplaces (BuiltByBit sample of
+# 693 listings, Dec 2026). Shown on /sell and used to pre-fill the seller form. Not products.
+IDEAS = [
+    {"key": "compact-lobby", "title": "Compact lobby / small hub", "category": "hubs", "themes": ["medieval", "fantasy"], "size": "150x150", "price": 5.99,
+     "note": "Small hubs with portals, NPC and crate spots are the most bought builds of all. Keep it light and detailed."},
+    {"key": "survival-spawn", "title": "Survival spawn with market, mine and crates", "category": "survival-smp", "themes": ["medieval"], "size": "400x400", "price": 11.99,
+     "note": "Server owners want everything in one paste: market, mine, PvP area, bank, 3+ crates and 16-24 NPC spots."},
+    {"key": "seasonal-assets", "title": "Seasonal asset pack (300+ assets)", "category": "assets", "themes": ["christmas"], "size": "300+ assets", "price": 9.99,
+     "note": "Christmas, Halloween, Easter and Summer packs sell every year. Publish about six weeks before the holiday."},
+    {"key": "detail-assets", "title": "Detail / spawn essentials asset pack (1000+ assets)", "category": "assets", "themes": ["multi"], "size": "1000+ assets", "price": 14.99,
+     "note": "Trees, rocks, ruins, stalls, lamps and props that builders paste to finish spawns fast."},
+    {"key": "duel-pack", "title": "Duel / practice arena pack (10-15 arenas)", "category": "arenas-pvp", "themes": ["multi"], "size": "10-15 arenas", "price": 7.99,
+     "note": "Practice and duel servers buy arenas in packs. Vary the themes, keep them symmetrical."},
+    {"key": "ffa-arena", "title": "FFA / KitPvP arena", "category": "arenas-pvp", "themes": ["nature"], "size": "260x260", "price": 4.99,
+     "note": "A cheap, big FFA arena with good cover is an easy best-seller."},
+    {"key": "prison-mines", "title": "Prison mine pack (25-50 mines)", "category": "prison", "themes": ["multi"], "size": "25-50 mines", "price": 9.99,
+     "note": "Prison servers need one mine per rank. Big themed packs and lush caves sell well."},
+    {"key": "bedwars-pack", "title": "BedWars map pack", "category": "minigames", "themes": ["multi"], "size": "6-20 maps", "price": 9.99,
+     "note": "BedWars maps sell in packs. Balanced islands, clear team colours."},
+    {"key": "themed-spawn", "title": "Large themed spawn with a hero statue", "category": "spawn", "themes": ["pirate"], "size": "600x600", "price": 13.99,
+     "note": "Pirate, oriental, Greek, Nether and angel spawns with one huge centrepiece sell for $10-17."},
+    {"key": "lifesteal-spawn", "title": "Lifesteal / Factions spawn with warzone", "category": "factions", "themes": ["medieval"], "size": "500x500", "price": 7.99,
+     "note": "Lifesteal and Factions servers need a safe spawn plus a warzone ring."},
+    {"key": "koth-pack", "title": "KOTH pack", "category": "arenas-pvp", "themes": ["multi"], "size": "10-15 KOTHs", "price": 9.99,
+     "note": "King of the Hill arenas sold as a pack for Factions and HCF servers."},
+    {"key": "mmorpg-world", "title": "MMORPG world map", "category": "rpg", "themes": ["medieval", "fantasy"], "size": "3000x1500", "price": 29.99,
+     "note": "Big worlds with towns, dungeons and castles are the highest priced best-sellers."},
+    {"key": "player-market", "title": "Player market with shop spots", "category": "survival-smp", "themes": ["medieval"], "size": "48 shop spots", "price": 4.99,
+     "note": "A cheap add-on every SMP needs."},
+    {"key": "boss-arena", "title": "Dungeon / boss arena", "category": "dungeons", "themes": ["nether"], "size": "400x500", "price": 9.99,
+     "note": "Boss rooms and dungeons for RPG and MythicMobs servers."},
+    {"key": "afk-zone", "title": "AFK zone", "category": "hubs", "themes": ["fantasy"], "size": "100x80", "price": 6.99,
+     "note": "Small AFK areas are cheap to make and sell steadily."},
+    {"key": "tropical-lobby", "title": "Tropical lobby", "category": "hubs", "themes": ["tropical"], "size": "260x190", "price": 5.99,
+     "note": "Bright island lobbies for summer updates."},
+]
 
 
 # ------------------------------------------------------------------ main
@@ -351,8 +395,14 @@ def main():
     write("/build", app_page("/build", "Build | FWL Studios Shop", "Build", "build", loading).replace('<div id="build">', '<div id="build-live">'))
     sell_intro = """<div class="panel"><h2>Sell your Minecraft builds</h2><p>Join FWL Studios as a freelancer builder. Submit your spawns, hubs, arenas and maps, our team reviews them, and approved builds go live in the shop where server owners and creators buy them. You earn from every sale and get paid via PayPal.</p>
 <div class="ctas"><a class="btn gold" href="/account?mode=register&amp;next=/sell">Join as a freelancer</a><a class="btn line" href="/account?next=/sell">Log in</a></div></div>"""
+    rows = "".join(f'<tr><td><b>{esc(i["title"])}</b><div class="reason">{esc(i["note"])}</div></td><td><a href="/shop/category/{esc(i["category"])}">{esc(CATS[i["category"]][0])}</a></td>'
+                   f'<td>{esc(i["size"])}</td><td>{money(i["price"])}</td></tr>' for i in IDEAS)
+    wanted = f"""<section class="panel" id="most-wanted" style="margin-top:28px"><h2>Most wanted Minecraft builds</h2>
+<p>These are the build types server owners buy most on Minecraft build marketplaces right now. Building one of these gives your listing the best chance to sell. Suggested prices are for the premade version; exclusive versions sell for more.</p>
+<div class="tablewrap"><table><thead><tr><th>Build</th><th>Category</th><th>Typical size</th><th>Suggested price</th></tr></thead><tbody>{rows}</tbody></table></div></section>"""
     write("/sell", app_page("/sell", "Sell Minecraft Builds Online | Become an FWL Studios Freelancer", "Sell your builds", "sell", sell_intro, index=True,
-                            desc="Sell your Minecraft builds on the FWL Studios shop: submit spawns, hubs and maps, get reviewed, and earn from every sale. Free to join."))
+                            desc="Sell your Minecraft builds on the FWL Studios shop: submit spawns, hubs and maps, get reviewed, and earn from every sale. Free to join.", after=wanted))
+    open(os.path.join(OUT, "build-ideas.json"), "w", encoding="utf-8").write(json.dumps(IDEAS, ensure_ascii=False))
     urls.append(("/sell", "0.6"))
 
     # sitemap + llms
