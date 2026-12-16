@@ -29,6 +29,7 @@ jobs:
           python3 _build_pages.py .
           python3 _seo_build.py
       - name: Save generated files to the repository
+        continue-on-error: true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
