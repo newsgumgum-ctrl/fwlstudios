@@ -1,28 +1,21 @@
-# Simple workflow for deploying static content to GitHub Pages
+# Builds the SEO pages, optimizes images, publishes to GitHub Pages and pings search engines.
 name: Deploy static content to Pages
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
   deploy:
     environment:
       name: github-pages
@@ -31,13 +24,32 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Build SEO pages and optimize assets
+        run: |
+          python3 _build_pages.py .
+          python3 _seo_build.py
+      - name: Save generated files to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Build SEO pages and optimize assets [skip ci]" && git push)
+      - name: Keep build scripts out of the website
+        run: rm -f *.py && rm -rf __pycache__
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
           path: '.'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+      - name: Notify search engines (IndexNow)
+        continue-on-error: true
+        run: |
+          sleep 30
+          URLS=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          curl -s -o /dev/null -w "IndexNow: %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"fwlstudios.com\",\"key\":\"f7c2a9e4b1d84c6fa3e05b9d2c7e1a48\",\"keyLocation\":\"https://fwlstudios.com/f7c2a9e4b1d84c6fa3e05b9d2c7e1a48.txt\",\"urlList\":$URLS}"
