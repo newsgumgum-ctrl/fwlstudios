@@ -3,6 +3,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from fwl import *
 from pages_services import PAGES
 from pages_guides import G
+import pages_more  # phase 2 pages
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 os.makedirs(OUT, exist_ok=True)
