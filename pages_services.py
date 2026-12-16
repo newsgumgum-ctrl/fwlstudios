@@ -23,9 +23,9 @@ hire_faq = [
 ]
 PAGES.append(dict(
     slug="minecraft-builder-for-hire",
-    title="Minecraft Builder for Hire | Professional Build Team | FWL Studios",
+    title="Professional Minecraft Builder for Hire | FWL Studios Build Team",
     desc="Hire a professional Minecraft builder: custom spawns, hubs, lobbies and maps from a managed build team. Free quote in 24h, daily updates, deadline-protected.",
-    h1="Minecraft builder for hire", kicker="Professional Minecraft build team",
+    h1="Professional Minecraft builder for hire", kicker="Minecraft build team for hire",
     lead="Hire FWL Studios to build your Minecraft spawn, hub, lobby or full custom map. You get a managed team instead of a single freelancer, a free quote within 24 hours and a deadline that is written down and protected.",
     hero_img="future", crumbs=[("Minecraft builder for hire", "/minecraft-builder-for-hire")], faqs=hire_faq,
     meta_line="Builders, developers and modellers in one team · Trusted by " + CLIENTS,
@@ -99,6 +99,7 @@ PAGES.append(dict(
     meta_line="Need something nobody else has? See exclusive builds, sold only once.",
     body=f"""
 <div class="answer"><span class="k">Short answer</span><p>FWL Studios sells three kinds of Minecraft builds: <strong>premade builds</strong> (finished, fast and affordable, can be sold to more than one server), <strong>exclusive builds</strong> (finished, but sold to one buyer only) and <strong>custom builds</strong> (designed from scratch for you). All three come from the same professional build team.</p></div>
+<p class="ctas"><a class="btn gold" href="/shop/">Browse the build shop</a><a class="btn line" href="/shop/category/spawn">Premade spawns</a></p>
 <h2>Three ways to get a build</h2>
 <div class="cards">
 <div class="card"><span class="tag">Fastest</span><h3>Premade</h3><p>Finished build, ready to paste. Lowest price. Other servers can buy the same build.</p></div>
@@ -154,6 +155,7 @@ PAGES.append(dict(
     hero_img="temple", crumbs=[("Exclusive Minecraft builds", "/exclusive-minecraft-builds")], faqs=ex_faq,
     body=f"""
 <div class="answer"><span class="k">Short answer</span><p>An exclusive Minecraft build from FWL Studios is a finished build sold to <strong>one buyer only</strong>. After the sale it is removed from our catalogue, so your spawn or hub stays unique to your server. It sits between premade builds (cheap, shared) and custom builds (unique, but slower and more expensive).</p></div>
+<p class="ctas"><a class="btn gold" href="/shop/">See exclusive builds in the shop</a></p>
 <h2>Premade vs exclusive vs custom</h2>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>Premade</th><th>Exclusive</th><th>Custom</th></tr></thead>
