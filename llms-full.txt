@@ -483,6 +483,489 @@ Can you add quests and minigames to a map?
 Yes. Our development team builds plugins and mods alongside the map, like the quests and minigames in our 13-day Candyland project.
 
 ======================================================================
+URL: https://fwlstudios.com/minecraft-server-builds
+
+Home › Services › Server buildsBuilt for your game mode
+
+## Minecraft server builds
+Every server type needs different builds. We build spawns, hubs, mines, warzones, arenas and maps designed around how your game mode is actually played.Get a free quoteSee our work
+
+Short answer
+FWL Studios builds for every common Minecraft server type: SMP and survival, skyblock, prison, factions, lifesteal, KitPvP and BoxPvP, minigame networks, RPG and roleplay. You can order custom builds, buy premade or exclusive ones, and add plugins and mechanics from the same team.
+
+## SMP & survival
+
+A spawn with shops, rules, crates and a clear way out to the wild, plus portals and info points. See Minecraft SMP spawns.
+
+## Skyblock
+
+A floating spawn island, starter islands, warp areas and event zones that look good from every angle in the void.
+
+## Prison
+
+Rank mines, a central spawn, cell blocks, shops and a PvP mine, laid out so players always know where the next rank is.
+
+## Factions & lifesteal
+
+Spawns with safe zones, warzones and outposts built for combat: clear borders, cover and sightlines that make fights fun.
+
+## KitPvP, BoxPvP & arenas
+
+Compact arenas and boxes with balanced cover and themed decoration, built for performance.
+
+## Minigame networks
+
+Lobbies that send players to every game in seconds, plus the game maps themselves. See Minecraft lobby builds.
+
+## RPG & roleplay
+
+Towns, dungeons, quest hubs and realistic cities with interiors, like the full city we built for Forge Labs in 2 days. See custom Minecraft maps.
+Futuristic City SpawnJungle Temple HubCandy Castle ArenaRiver Valley Town
+
+## Get a free quote in 24 hours
+Open a ticket on our Discord, tell us what you need and get an honest quote within 24 hours. No commitment, no payment until you approve the quote.Get a free quoteSee our work
+
+## Keep reading
+
+### Premade builds
+Ready-made builds for your server type.
+
+### Plugin development
+Mechanics and minigames for your server.
+
+### Spawn ideas
+12 themes that work.
+
+## Questions, answered
+
+What Minecraft server types do you build for?
+FWL Studios builds spawns, hubs, lobbies, arenas and maps for SMP, survival, skyblock, prison, factions, lifesteal, KitPvP and BoxPvP, minigame networks, RPG and roleplay servers.
+
+Can you build the whole server, not just the spawn?
+Yes. We can build the spawn, warzones, mines, arenas, shops and maps, and our developers can add the plugins and mechanics, all in one ticket.
+
+Do you have ready-made builds for my server type?
+Often, yes. Ask for premade or exclusive builds for your server type in a ticket on our Discord.
+
+======================================================================
+URL: https://fwlstudios.com/minecraft-smp-spawn
+
+Home › Services › Server builds › SMP spawnCustom, premade or exclusive
+
+## Minecraft SMP spawn
+Your SMP spawn decides if new players stay or log off. Get one custom-built around your server, or pick a finished premade or exclusive spawn and launch this week.Get a free quoteSee our work
+
+Short answer
+FWL Studios builds custom SMP spawns and sells premade and exclusive (sold-once) SMP spawns. Every spawn has a clear centrepiece, shops, rules, portals and an obvious way into the survival world, and is built to run smoothly.
+
+## Three ways to get your SMP spawn
+
+Fastest
+
+### Premade
+Finished SMP spawn, ready to paste today.
+One owner
+
+### Exclusive
+Finished spawn sold to your server only.
+Made for you
+
+### Custom
+Designed around your theme and players.
+
+## What a great SMP spawn has
+
+- A centrepiece new players see the moment they join.
+
+- Shops or a market close to the spawn point.
+
+- Rules, Discord and store info where players look first.
+
+- Crates and rewards in a space that invites people to gather.
+
+- An exit to the wild that nobody can miss.
+
+- Performance: sensible entity counts and a compact footprint.
+
+Medieval Village HubFuturistic City SpawnWizard's HollowHalloween Town Spawn
+
+Installing a premade spawn yourself? Follow how to paste a Minecraft schematic, or let us set it up.
+
+## Get a free quote in 24 hours
+Open a ticket on our Discord, tell us what you need and get an honest quote within 24 hours. No commitment, no payment until you approve the quote.Get a free quoteSee our work
+
+## Keep reading
+
+### Spawn ideas
+12 themes and design rules.
+
+### What a spawn costs
+Typical price ranges.
+
+### Builds for every server type
+Skyblock, prison, factions and more.
+
+## Questions, answered
+
+What should an SMP spawn include?
+A memorable centrepiece, a shop or market area, rules and info boards, crates or rewards if your server uses them, portals or warps, and an obvious exit to the survival world.
+
+How big should an SMP spawn be?
+Most SMP spawns work well between roughly 100×100 and 250×250 blocks, compact enough to load fast and for players to find everything in seconds.
+
+Can I buy a ready-made SMP spawn?
+Yes. FWL Studios sells premade SMP spawns and exclusive ones that are sold only once. Ask on Discord for the current list.
+
+How long does a custom SMP spawn take?
+It depends on size and detail; small hubs can be done in under a day. Your deadline is agreed in writing, with a refund for every day we are late.
+
+======================================================================
+URL: https://fwlstudios.com/minecraft-youtube-video-maps
+
+Home › Services › YouTube video mapsBuilt for the camera
+
+## Minecraft maps for YouTube videos
+We build the world, you hit record. Challenge maps, race maps, giant themed worlds and everything inside Minecraft your video needs, delivered before your upload date.Get a free quoteSee our work
+
+Short answer
+FWL Studios builds custom Minecraft maps for YouTube, TikTok and Twitch videos, up to 5000×5000 blocks, with the video script, mods, plugins, models and textures included. We have built for creators like Eystreem, Forge Labs, Ryguyrocky, Papa Joel and SouKa (32M+ combined subscribers). First video project: 50% off with code CREATOR50.
+
+## Video maps we build
+
+- Challenge maps: survive, escape, find, build battles.
+
+- Race maps, like our three-part Pokémon Wars race over 1000×1000 blocks.
+
+- Giant themed worlds, like the 5000×5000 Mario World for SouKa.
+
+- Full games, like Candyland with quests and minigames, built in 13 days.
+
+- Cities and sets, like the city with interiors for Forge Labs, built in 2 days.
+
+## What makes a map work on camera
+
+Big moments players can react to, clear routes so viewers always know what's happening, details that read well at YouTube resolution, and mechanics that run the challenge for you. Need ideas? Read Minecraft YouTube video ideas.
+Candyland IslandJungle Race TrackVolcano JungleKraken Reef
+
+## Claim 50% off your first video
+Open a ticket, mention CREATOR50 and tell us about your video. Free quote within 24 hours.Claim 50% offSee our work
+
+## Keep reading
+
+### FWL for creators
+The full creator offer.
+
+### Video ideas
+Map ideas that get views.
+
+### Custom mods
+New items, mobs and abilities for your video.
+
+## Questions, answered
+
+Can you build a Minecraft map for my YouTube video?
+Yes. FWL Studios builds video maps for YouTube, TikTok and Twitch creators, including the script, mods, plugins, models and textures, so the world is ready to record.
+
+How fast can you build a video map?
+Our fastest video map was delivered in 16 hours. Tell us your upload date and we plan the build backwards from it.
+
+Will you keep my video idea secret?
+Yes. We never show your project before it is live, and we can assign a builder who signs an NDA.
+
+Is there a discount for creators?
+Yes. Creators get 50% off their first video project with code CREATOR50.
+
+======================================================================
+URL: https://fwlstudios.com/minecraft-plugin-development
+
+Home › Services › Plugin developmentMechanics that run your game
+
+## Minecraft plugin development
+Minigames, quests, events, timers and custom rules, developed by the same team that builds your map, so the build and the code fit together from day one.Get a free quoteSee our work
+
+Short answer
+FWL Studios develops custom Minecraft plugins (minigames, quests, events, timers and game rules) together with builds and maps. One ticket covers the world and the code, with a free quote in 24 hours, daily updates and 30 days of support.
+
+## What we develop
+
+- Minigames and game modes
+- Quests, NPC dialogue and progression
+- Events, timers and challenge rules for videos
+- Custom items and abilities (with mods when needed)
+
+## Why build and code with one team
+
+When builders and developers work in separate places, maps end up with mechanics bolted on. In our projects, like the Candyland game with quests and minigames built in 13 days, the map is built around the mechanics from the start.
+
+## Get a free quote in 24 hours
+Open a ticket on our Discord, tell us what you need and get an honest quote within 24 hours. No commitment, no payment until you approve the quote.Get a free quoteSee our work
+
+## Keep reading
+
+### Custom mods
+Items, mobs and abilities.
+
+### Models & textures
+Custom looks for your world.
+
+### Server builds
+Builds for every game mode.
+
+## Questions, answered
+
+Can you develop custom Minecraft plugins?
+Yes. FWL Studios develops custom plugins for minigames, quests, events, timers and game rules, built alongside your map so everything works together.
+
+Which server software do you support?
+Tell us your server software and version in your ticket (for example Paper or Spigot) and we confirm compatibility before you pay.
+
+Do I get support after delivery?
+Yes. Every project includes 30 days of support after delivery.
+
+======================================================================
+URL: https://fwlstudios.com/custom-minecraft-mods
+
+Home › Services › Custom modsItems, mobs and abilities
+
+## Custom Minecraft mods
+New items, mobs, bosses and abilities that make your video or server impossible to find anywhere else, made by the same team that builds your world.Get a free quoteSee our work
+
+Short answer
+FWL Studios makes custom Minecraft mods (new items, mobs, bosses and abilities) for creators and servers, built together with maps, plugins, models and textures in one ticket.
+
+## Popular mod requests
+
+- Overpowered items and weapons for challenge videos
+- Custom mobs and boss fights
+- New abilities and transformations
+- Themed content for a series, like Tarkov in Minecraft
+
+For creators, mods are part of our creator offer, with 50% off the first video project.
+
+## Get a free quote in 24 hours
+Open a ticket on our Discord, tell us what you need and get an honest quote within 24 hours. No commitment, no payment until you approve the quote.Get a free quoteSee our work
+
+## Keep reading
+
+### Plugin development
+Server-side mechanics.
+
+### Models & textures
+Give mods their own look.
+
+### YouTube video maps
+The world for your mod.
+
+## Questions, answered
+
+Can you make a custom Minecraft mod for my video or server?
+Yes. FWL Studios makes custom mods with new items, mobs and abilities, mostly for creators who need something viewers can't find anywhere else.
+
+Do mods come with the map?
+They can. We build maps, mods, plugins, models and textures in one ticket so everything works together.
+
+Will you keep my mod private?
+Yes. We never share your project before it's live, and NDAs are available.
+
+======================================================================
+URL: https://fwlstudios.com/minecraft-models-and-textures
+
+Home › Services › Models & texturesA look nobody else has
+
+## Minecraft models & textures
+Characters, props, bosses, mascots, textures and resource packs that give your world its own identity, made alongside your builds.Get a free quoteSee our work
+
+Short answer
+FWL Studios makes custom Minecraft models (characters, props, bosses, mascots), textures and resource packs for servers and creators, as part of the same team that builds maps and develops plugins and mods.
+
+## What we make
+
+- Characters and mascots for your brand or series
+- Bosses and creatures
+- Props and set pieces for builds
+- Custom block and item textures
+- Full resource packs
+
+## Get a free quote in 24 hours
+Open a ticket on our Discord, tell us what you need and get an honest quote within 24 hours. No commitment, no payment until you approve the quote.Get a free quoteSee our work
+
+## Keep reading
+
+### Custom mods
+Bring models to life.
+
+### Custom maps
+Worlds to put them in.
+
+### Portfolio
+See our projects.
+
+## Questions, answered
+
+Do you make custom Minecraft models?
+Yes. Characters, props, bosses and mascots modelled for your server or video.
+
+Can you make a resource pack for my server?
+Yes. Custom textures and resource packs that give your server or series a recognisable look.
+
+======================================================================
+URL: https://fwlstudios.com/minecraft-terraforming
+
+Home › Services › TerraformingTerrain that feels alive
+
+## Minecraft terraforming
+Mountains, cliffs, rivers, caves, biomes and custom trees and rocks, shaped to make your spawn or map look designed instead of generated.Get a free quoteSee our work
+
+Short answer
+FWL Studios offers custom Minecraft terraforming: mountains, rivers, caves, biomes and organics such as trees and rocks, for spawns, maps and survival worlds of any size up to 5000×5000.
+Volcano JungleRiver Valley TownKraken ReefCandyland Island
+
+## Get a free quote in 24 hours
+Open a ticket on our Discord, tell us what you need and get an honest quote within 24 hours. No commitment, no payment until you approve the quote.Get a free quoteSee our work
+
+## Keep reading
+
+### Custom maps
+Full worlds from scratch.
+
+### Spawns & hubs
+Terrain plus a centrepiece.
+
+### Hire a builder
+How it works.
+
+## Questions, answered
+
+What is Minecraft terraforming?
+Terraforming is shaping the land by hand or with tools: mountains, cliffs, rivers, caves and biomes, plus custom organics like trees and rocks, so a world looks designed instead of generated.
+
+Can you terraform around my existing builds?
+Yes. Tell us what exists and what you want, and we plan the terrain around it.
+
+======================================================================
+URL: https://fwlstudios.com/minecraft-builds-for-brands
+
+Home › Services › Builds for brandsCampaigns, events and recreations
+
+## Minecraft builds for brands
+Branded Minecraft worlds, recreations of real places and products, and event maps, built by a team used to working with creators who have millions of viewers.Get a free quoteSee our work
+
+Short answer
+FWL Studios builds Minecraft worlds for brands, agencies and events: recreations, campaign maps and playable experiences, with NDAs, written deadlines with per-day refunds, and building, development, models and textures in one team.
+
+## What we can build
+
+- Recreations of real places, products and offices
+- Campaign and launch maps for creators to play on
+- Event and community worlds
+- Playable experiences with custom mechanics
+City Construction SiteRiver Valley TownFuturistic City SpawnCountryside Barn
+
+## Talk about your campaign
+Open a ticket on our Discord. NDA available before you share any details.Start a conversationSee our work
+
+## Keep reading
+
+### About FWL Studios
+Company facts and guarantees.
+
+### Portfolio
+Projects we've delivered.
+
+### Creator maps
+Maps for creator campaigns.
+
+## Questions, answered
+
+Do you build Minecraft worlds for brands and events?
+Yes. FWL Studios builds branded Minecraft worlds, recreations and event maps for companies, agencies and communities, with plugins, models and textures if needed.
+
+Can you sign an NDA for an unannounced campaign?
+Yes. Tell us before work starts and we assign a builder who can sign one.
+
+======================================================================
+URL: https://fwlstudios.com/portfolio
+
+Home › PortfolioWorlds we've built
+
+## Our Minecraft build portfolio
+Spawns, hubs, maps and full games built for servers and creators with millions of subscribers.Get a free quoteSee our work
+
+Short answer
+FWL Studios has built Minecraft spawns, hubs, maps and full games for servers and creators including Eystreem, Forge Labs, Ryguyrocky, Papa Joel, Techy and SouKa. Highlights: Tarkov in Minecraft, a Star Wars hub in 16 hours, a full city for Forge Labs in 2 days, a 5000×5000 Mario World and the Candyland game in 13 days. 247+ more projects are in our Discord.
+
+## Featured projects
+
+### Tarkov in Minecraft
+A complete custom project from one team: building, development, models, textures, plugins and mods.Tarkov in Minecraft
+
+### Star Wars hub
+Designed, built and delivered in only 16 hours.Star Wars hub
+
+### City build for Forge Labs
+A full city with interiors, built in just 2 days.City build for Forge Labs
+
+### Mario World for SouKa
+A 5000×5000 world built for a single YouTube video.Mario World for SouKa
+
+### Candyland
+A full game with quests and minigames, done in 13 days.Candyland
+
+### Pokémon Wars race
+A three-part race map over 1000×1000 blocks for a creator's video.Pokémon Wars race
+
+## Spawns, hubs and maps
+
+### Futuristic City Spawn
+A sci-fi Minecraft server spawn with glass towers.Futuristic City Spawn
+
+### Candyland Plaza
+A themed Minecraft hub with cupcake houses and candy-cane pillars.Candyland Plaza
+
+### Medieval Village Hub
+A timber-framed Minecraft spawn with banners and floating rocks.Medieval Village Hub
+
+### Kraken Reef
+A Minecraft build of a giant kraken around a sunken ship.Kraken Reef
+
+### Wizard's Hollow
+A spooky Minecraft spawn with giant mushrooms built by FWL Studios.Wizard's Hollow
+
+### Jungle Temple Hub
+A Minecraft server lobby with pagodas and a giant statue.Jungle Temple Hub
+
+### Jungle Race Track
+A custom Minecraft race map with coins and pipes.Jungle Race Track
+
+### Candyland Island
+A floating Minecraft island made of sweets.Candyland Island
+
+### Halloween Town Spawn
+A night-time Minecraft server spawn with a haunted mansion.Halloween Town Spawn
+
+### Volcano Jungle
+A custom Minecraft map with a smoking volcano and giant flora.Volcano Jungle
+
+### River Valley Town
+A realistic Minecraft town with roads and farmland.River Valley Town
+
+### Haunted Farm
+A moonlit Halloween Minecraft build by FWL Studios.Haunted Farm
+
+### Candy Castle Arena
+A Minecraft minigame arena inside castle walls.Candy Castle Arena
+
+### Countryside Barn
+A realistic Minecraft build with fields and custom trees.Countryside Barn
+
+### City Construction Site
+A realistic Minecraft city build with cranes.City Construction Site
+See 247+ more worlds in the portfolio channel of our Discord.
+
+## Want a world like these?
+Open a ticket, show us what you like and get a free quote within 24 hours.Get a free quoteSee our work
+
+======================================================================
 URL: https://fwlstudios.com/about
 
 Home › AboutMinecraft build team
@@ -1107,3 +1590,83 @@ Popular themes include medieval villages, futuristic cities, fantasy and wizard 
 
 How do I make my spawn run smoothly?
 Limit entities, armor stands and heavy redstone, avoid huge numbers of light sources and particle effects, and keep the build compact so it loads quickly.
+
+======================================================================
+URL: https://fwlstudios.com/minecraft-youtube-video-ideas
+
+Home › Guides › Minecraft YouTube video ideasFor creators
+
+## Minecraft YouTube video ideas
+Fifteen video formats that work better with a custom map, why they get views, and what the map needs to make the video easy to record.Get a free quoteSee our work
+By the FWL Studios build team · Updated December 2026
+
+Short answer
+The Minecraft video formats that benefit most from a custom map are themed survival challenges, races, manhunts, escape maps, build battles, recreations of other games and giant worlds to explore. A custom map makes the video unique and lets plugins run the challenge while you record.
+
+## 15 ideas
+
+- Survive on a themed island (candy, lava, ocean) with custom dangers.
+
+- Race through themed tracks, like a Pokémon-style race map.
+
+- Manhunt on custom terrain with chokepoints and hiding spots.
+
+- Escape the map: puzzles and traps players must solve.
+
+- Beat another game in Minecraft, like Tarkov in Minecraft.
+
+- Explore a giant world, like a 5000×5000 Mario World.
+
+- Build battle on custom plots.
+
+- 100 days on a custom map with hidden secrets.
+
+- Hide and seek in a detailed city.
+
+- Boss rush with custom mobs and models.
+
+- Minigame tournament with custom arenas.
+
+- OP items challenge with a custom mod.
+
+- Seasonal specials: Halloween town, winter village.
+
+- Real-world recreation of a famous place.
+
+- Friends vs. creator on an asymmetric map.
+
+Jungle Race TrackCandyland IslandVolcano JungleHalloween Town Spawn
+
+## What the map needs
+
+- Big, readable moments for thumbnails and reactions.
+- Clear routes so viewers follow the action.
+- Plugins that run timers, rules and events.
+- Testing before you record.
+
+We build all of this: see Minecraft maps for YouTube videos and our creator offer (50% off your first video).
+
+## Turn your idea into a map
+Mention CREATOR50 in your ticket for 50% off your first video project.Claim 50% offSee our work
+
+## Keep reading
+
+### YouTube video maps
+How we build maps for creators.
+
+### Custom mods
+OP items, mobs and bosses.
+
+### Portfolio
+Maps we've built for creators.
+
+## Questions, answered
+
+What are good Minecraft video ideas with custom maps?
+Popular formats include survival challenges on a themed map, races between friends, manhunt on custom terrain, escape maps, build battles, 'beat the game' maps based on another game, and giant themed worlds to explore.
+
+Do I need a custom map for a Minecraft video?
+Not always, but a custom map makes your video impossible to copy, gives viewers something new to look at, and lets the challenge run itself with plugins.
+
+How much does a custom video map cost?
+It depends on size and mechanics. FWL Studios gives a free quote within 24 hours, and creators get 50% off their first video project with code CREATOR50.
