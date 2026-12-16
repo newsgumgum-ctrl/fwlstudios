@@ -7,8 +7,8 @@ const PAGE = document.body.dataset.page || "";
 const CONFIGURED = !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
 const sb = CONFIGURED ? createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
 
-export const CATEGORIES = { "spawn": "Spawns", "hubs": "Hubs & Lobbies", "survival-smp": "Survival / SMP", "skyblock": "SkyBlock", "prison": "Prison", "factions": "Factions", "arenas-pvp": "Arenas & PvP", "rpg": "RPG", "exploration": "Exploration", "floating-islands": "Floating Islands", "bundles": "Bundles", "free": "Free Maps" };
-export const THEMES = { "medieval": "Medieval", "fantasy": "Fantasy / Magic", "nature": "Nature", "sci-fi": "Sci-Fi / Space", "candy": "Candy / Sweet", "halloween": "Halloween", "christmas": "Snow / Christmas", "underwater": "Underwater", "oriental": "Oriental", "nether": "Nether", "end": "End", "greek-roman": "Greek / Roman", "wild-west": "Wild West", "modern": "Modern / City", "multi": "Multi Theme" };
+export const CATEGORIES = { "spawn": "Spawns", "hubs": "Hubs & Lobbies", "survival-smp": "Survival / SMP", "skyblock": "SkyBlock", "prison": "Prison", "factions": "Factions", "arenas-pvp": "Arenas & PvP", "minigames": "BedWars & Minigames", "dungeons": "Dungeons & Boss Arenas", "rpg": "RPG", "exploration": "Exploration", "floating-islands": "Floating Islands", "assets": "Asset Packs", "bundles": "Bundles", "free": "Free Maps" };
+export const THEMES = { "medieval": "Medieval", "fantasy": "Fantasy / Magic", "nature": "Nature", "sci-fi": "Sci-Fi / Space", "candy": "Candy / Sweet", "halloween": "Halloween", "christmas": "Snow / Christmas", "underwater": "Underwater", "oriental": "Oriental", "nether": "Nether", "end": "End", "greek-roman": "Greek / Roman", "wild-west": "Wild West", "modern": "Modern / City", "tropical": "Tropical / Island", "pirate": "Pirate", "multi": "Multi Theme" };
 export const VERSIONS = { "1.8": "Java 1.8+", "1.12": "Java 1.12+", "1.16": "Java 1.16+", "1.19": "Java 1.19+", "1.20": "Java 1.20+", "1.21": "Java 1.21+", "bedrock": "Bedrock" };
 const COLS = "id,slug,title,short_desc,description,price,compare_price,category,themes,versions,size,images,exclusive,status,featured,sales_count,seller_name,seller_id,created_at";
 
@@ -468,6 +468,7 @@ function buildForm(p, b) {
   const editing = !!b;
   d.innerHTML = `<form id="f-build" class="form" novalidate><div class="phead"><h2>${editing ? "Edit build" : "Submit a build"}</h2><button type="button" class="link" id="dlg-x" aria-label="Close">✕</button></div>
     ${editing && b.status === "approved" ? `<div class="notice">Saving changes sends this build back to review. It will be hidden until approved again.</div>` : ""}
+    ${editing ? "" : `<label>Start from a most-wanted build <small>(optional, fills category, themes, size and a suggested price)</small><select id="idea"><option value="">Choose…</option></select></label>`}
     <label>Title<input name="title" required minlength="3" maxlength="80" value="${esc(b?.title || "")}" placeholder="e.g. Fairy Island Spawn"></label>
     <label>Short description <small>(shown on cards and Google, max 200)</small><input name="short_desc" maxlength="200" required value="${esc(b?.short_desc || "")}"></label>
     <label>Full description<textarea name="description" rows="6" maxlength="6000" required>${esc(b?.description || "")}</textarea></label>
@@ -488,6 +489,18 @@ function buildForm(p, b) {
   d.showModal();
   $("#dlg-x").onclick = () => d.close();
   const f = $("#f-build");
+  const ideaSel = $("#idea", f);
+  if (ideaSel) {
+    fetch("/build-ideas.json").then((r) => (r.ok ? r.json() : [])).then((ideas) => {
+      ideaSel.insertAdjacentHTML("beforeend", ideas.filter((i) => CATEGORIES[i.category]).map((i) => `<option value="${esc(i.key)}">${esc(i.title)}</option>`).join(""));
+      ideaSel.onchange = () => {
+        const i = ideas.find((x) => x.key === ideaSel.value); if (!i) return;
+        f.category.value = i.category; f.size.value = i.size; f.price.value = i.price;
+        if (!f.title.value) f.title.placeholder = "e.g. " + i.title;
+        $$("#th input", f).forEach((c) => { c.checked = i.themes.includes(c.value); });
+      };
+    }).catch(() => {});
+  }
   const bar = $(".progress", f);
   const step = (pct) => { bar.hidden = false; bar.firstElementChild.style.width = pct + "%"; };
   f.addEventListener("submit", async (e) => {
