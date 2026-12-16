@@ -19,9 +19,9 @@ Key facts:
 ======================================================================
 URL: https://fwlstudios.com/minecraft-builder-for-hire
 
-Home › Minecraft builder for hireProfessional Minecraft build team
+Home › Minecraft builder for hireMinecraft build team for hire
 
-## Minecraft builder for hire
+## Professional Minecraft builder for hire
 Hire FWL Studios to build your Minecraft spawn, hub, lobby or full custom map. You get a managed team instead of a single freelancer, a free quote within 24 hours and a deadline that is written down and protected.Get a free quoteSee our work
 Builders, developers and modellers in one team · Trusted by Eystreem, Forge Labs, Ryguyrocky, Papa Joel, Techy, SouKa, Talcado, Chiefxd, AWARIZ and Anna
 
@@ -155,6 +155,8 @@ Need something nobody else has? See exclusive builds, sold only once.
 Short answer
 FWL Studios sells three kinds of Minecraft builds: premade builds (finished, fast and affordable, can be sold to more than one server), exclusive builds (finished, but sold to one buyer only) and custom builds (designed from scratch for you). All three come from the same professional build team.
 
+Browse the build shopPremade spawns
+
 ## Three ways to get a build
 
 Fastest
@@ -253,6 +255,8 @@ Finished, professional spawns, hubs and lobbies that we sell to one server only.
 
 Short answer
 An exclusive Minecraft build from FWL Studios is a finished build sold to one buyer only. After the sale it is removed from our catalogue, so your spawn or hub stays unique to your server. It sits between premade builds (cheap, shared) and custom builds (unique, but slower and more expensive).
+
+See exclusive builds in the shop
 
 ## Premade vs exclusive vs custom
 
