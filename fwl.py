@@ -33,14 +33,14 @@ ALT = {
 }
 def img(k): return "/assets/img/" + IMG[k]
 
-NAV = [("/minecraft-builder-for-hire", "Hire a builder"), ("/premade-minecraft-builds", "Premade builds"),
-       ("/exclusive-minecraft-builds", "Exclusive builds"), ("/creators", "For creators"), ("/guides", "Guides")]
+NAV = [("/shop/", "Shop"), ("/minecraft-builder-for-hire", "Hire a builder"), ("/premade-minecraft-builds", "Premade builds"),
+       ("/creators", "For creators"), ("/guides", "Guides")]
 
 FOOT = [
     ("Services", [("/minecraft-builder-for-hire", "Minecraft builder for hire"), ("/minecraft-spawn-builds", "Custom spawns & hubs"),
                   ("/minecraft-lobby-builds", "Minecraft lobbies"), ("/custom-minecraft-maps", "Custom Minecraft maps"),
                   ("/creators", "Maps for YouTubers")]),
-    ("Buy builds", [("/premade-minecraft-builds", "Premade Minecraft builds"), ("/exclusive-minecraft-builds", "Exclusive builds (sold once)"),
+    ("Buy builds", [("/shop/", "Minecraft build shop"), ("/sell", "Sell your builds"), ("/premade-minecraft-builds", "Premade Minecraft builds"), ("/exclusive-minecraft-builds", "Exclusive builds (sold once)"),
                     ("/premade-vs-custom-minecraft-builds", "Premade vs custom vs exclusive")]),
     ("Guides", [("/minecraft-builder-cost", "How much a Minecraft builder costs"), ("/how-to-hire-a-minecraft-builder", "How to hire a Minecraft builder"),
                 ("/fiverr-minecraft-builder-vs-build-team", "Fiverr vs a build team"), ("/best-minecraft-build-teams", "Best Minecraft build teams"),
