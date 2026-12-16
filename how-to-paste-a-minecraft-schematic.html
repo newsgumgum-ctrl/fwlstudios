@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Paste a Minecraft Schematic with WorldEdit (2026 Guide)</title>
+<meta name="description" content="How to paste a Minecraft schematic on your server or world with WorldEdit or FAWE: where to put the file, the exact commands, rotating, and fixing common problems.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://fwlstudios.com/how-to-paste-a-minecraft-schematic">
+<meta name="theme-color" content="#0054FA">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FWL Studios">
+<meta property="og:url" content="https://fwlstudios.com/how-to-paste-a-minecraft-schematic">
+<meta property="og:title" content="How to Paste a Minecraft Schematic with WorldEdit (2026 Guide)">
+<meta property="og:description" content="How to paste a Minecraft schematic on your server or world with WorldEdit or FAWE: where to put the file, the exact commands, rotating, and fixing common problems.">
+<meta property="og:image" content="https://fwlstudios.com/assets/img/e5af236e6c5c.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Paste a Minecraft Schematic with WorldEdit (2026 Guide)">
+<meta name="twitter:description" content="How to paste a Minecraft schematic on your server or world with WorldEdit or FAWE: where to put the file, the exact commands, rotating, and fixing common problems.">
+<meta name="twitter:image" content="https://fwlstudios.com/assets/img/e5af236e6c5c.jpg">
+<link rel="icon" type="image/png" href="/assets/img/6626cf1b06c5.png">
+<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://fwlstudios.com/#org","name":"FWL Studios","alternateName":["FWLStudios","FWL Studios Minecraft build team"],"url":"https://fwlstudios.com/","logo":"https://fwlstudios.com/assets/img/6626cf1b06c5.png","description":"FWL Studios is a Minecraft build team that builds custom spawns, hubs, lobbies and maps, sells premade and exclusive Minecraft builds, and makes plugins, mods, models and textures for servers and YouTube creators.","sameAs":["https://discord.gg/57sGRQnecb"],"knowsAbout":["Minecraft building","Minecraft server spawns","Minecraft hubs and lobbies","Custom Minecraft maps","Minecraft terraforming","Minecraft plugins","Minecraft mods","Minecraft models and textures","Minecraft maps for YouTube videos"]},{"@type":"WebSite","@id":"https://fwlstudios.com/#site","url":"https://fwlstudios.com/","name":"FWL Studios","publisher":{"@id":"https://fwlstudios.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fwlstudios.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://fwlstudios.com/guides"},{"@type":"ListItem","position":3,"name":"Paste a schematic","item":"https://fwlstudios.com/how-to-paste-a-minecraft-schematic"}]},{"@type":"Article","headline":"How to paste a Minecraft schematic","description":"How to paste a Minecraft schematic on your server or world with WorldEdit or FAWE: where to put the file, the exact commands, rotating, and fixing common problems.","mainEntityOfPage":"https://fwlstudios.com/how-to-paste-a-minecraft-schematic","image":"https://fwlstudios.com/assets/img/e5af236e6c5c.jpg","datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"en","author":{"@type":"Organization","@id":"https://fwlstudios.com/#org","name":"FWL Studios"},"publisher":{"@id":"https://fwlstudios.com/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I paste a schematic in Minecraft?","acceptedAnswer":{"@type":"Answer","text":"Put the .schem or .schematic file in your WorldEdit schematics folder, stand where you want the build, then run //schem load <name> and //paste. Use //paste -a to skip air blocks and //undo if it lands in the wrong place."}},{"@type":"Question","name":"Where is the WorldEdit schematics folder?","acceptedAnswer":{"@type":"Answer","text":"On a Paper or Spigot server it is plugins/WorldEdit/schematics (or plugins/FastAsyncWorldEdit/schematics for FAWE). In singleplayer with the WorldEdit mod it is config/worldedit/schematics."}},{"@type":"Question","name":"Why does my schematic paste in the wrong place?","acceptedAnswer":{"@type":"Answer","text":"WorldEdit pastes relative to where you stood when the schematic was copied. Use //schem load, then stand where you want the copy origin, or rotate with //rotate before pasting."}},{"@type":"Question","name":"Should I use WorldEdit or FastAsyncWorldEdit?","acceptedAnswer":{"@type":"Answer","text":"For large builds such as spawns and maps, FastAsyncWorldEdit (FAWE) is much faster and less likely to lag or crash the server. The commands are the same."}}]}]}</script>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/img/6626cf1b06c5.png" alt="FWL Studios logo" width="34" height="34"><span>FWL Studios</span></a>
+<div class="navlinks"><a href="/minecraft-builder-for-hire">Hire a builder</a><a href="/premade-minecraft-builds">Premade builds</a><a href="/exclusive-minecraft-builds">Exclusive builds</a><a href="/creators">For creators</a><a href="/guides" aria-current="page">Guides</a></div><a class="btn" href="https://discord.gg/57sGRQnecb" rel="noopener">Get a quote</a></div></nav>
+<header class="hero"><div class="wrap narrow"><div class="crumbs"><a href="/">Home</a> › <a href="/guides">Guides</a> › Paste a schematic</div><span class="kicker">WorldEdit &amp; FAWE guide</span><h1>How to paste a Minecraft schematic</h1><p class="lead">Bought a premade spawn or hub? Here is exactly how to get the schematic file onto your server and into your world, step by step.</p><div class="ctas"><a class="btn gold" href="https://discord.gg/57sGRQnecb" rel="noopener">Get a free quote</a><a class="btn line" href="/#work">See our work</a></div><p class="meta">By the FWL Studios build team · Updated December 2026</p></div></header>
+<main class="wrap narrow">
+<figure><img src="/assets/img/e5af236e6c5c.jpg" alt="Futuristic City Spawn, a sci-fi Minecraft server spawn with glass towers" width="1280" height="800" fetchpriority="high"></figure>
+
+<div class="answer"><span class="k">Short answer</span><p>Upload the <code>.schem</code> file to <code>plugins/WorldEdit/schematics/</code> (or <code>plugins/FastAsyncWorldEdit/schematics/</code>), stand where you want the build, then run <code>//schem load filename</code> followed by <code>//paste -a</code>. Use <code>//undo</code> if it's in the wrong spot.</p></div>
+<h2>What you need</h2>
+<ul><li>WorldEdit or, for big builds, FastAsyncWorldEdit (FAWE) installed on your server.</li><li>Operator rights or the WorldEdit permissions.</li><li>The schematic file (<code>.schem</code> or older <code>.schematic</code>).</li><li>A backup of your world. Always.</li></ul>
+<h2>Step by step</h2>
+<ol>
+<li><strong>Upload the file</strong> to <code>plugins/WorldEdit/schematics/</code> using your host's file manager or SFTP. For FAWE use <code>plugins/FastAsyncWorldEdit/schematics/</code>. In singleplayer with the mod: <code>config/worldedit/schematics/</code>.</li>
+<li><strong>Check it's there:</strong> run <code>//schem list</code>.</li>
+<li><strong>Load it:</strong> <code>//schem load spawn</code> (use the file name without the extension).</li>
+<li><strong>Rotate if needed:</strong> <code>//rotate 90</code>, <code>//rotate 180</code> or <code>//rotate 270</code>.</li>
+<li><strong>Go to the spot</strong> where you want the build and stand still.</li>
+<li><strong>Paste:</strong> <code>//paste -a</code> pastes without air blocks so existing terrain isn't wiped; plain <code>//paste</code> includes air. Add <code>-e</code> to include entities.</li>
+<li><strong>Wrong spot?</strong> Run <code>//undo</code> and try again.</li>
+<li><strong>Set the spawn point:</strong> <code>/setworldspawn</code>, or your spawn plugin's command.</li>
+</ol>
+<h2>Common problems</h2>
+<ul>
+<li><strong>"Schematic not found":</strong> wrong folder, or you typed the extension. Run <code>//schem list</code>.</li>
+<li><strong>Server lags or crashes:</strong> use FAWE for large builds and paste when few players are online.</li>
+<li><strong>Missing blocks:</strong> the schematic was made in a newer version than your server. Ask the seller for a compatible version.</li>
+<li><strong>Build is offset:</strong> the paste is relative to where the original was copied from. Undo, move and paste again.</li>
+</ul>
+<p>Don't want to do it yourself? Every <a href="/premade-minecraft-builds">FWL premade build</a> can be set up on your server by our team.</p>
+<section class="cta"><h2>Want us to set it up?</h2><p>Buy a premade or exclusive build and we can paste and configure it on your server for you.</p><div class="ctas"><a class="btn gold" href="https://discord.gg/57sGRQnecb" rel="noopener">Ask on Discord</a><a class="btn line" href="/#work">See our work</a></div></section>
+<section class="related"><h2>Keep reading</h2><div class="cards"><a class="card" href="/premade-minecraft-builds"><h3>Premade Minecraft builds</h3><p>Ready-made spawns, hubs and lobbies.</p></a><a class="card" href="/exclusive-minecraft-builds"><h3>Exclusive builds</h3><p>Sold to one server only.</p></a><a class="card" href="/minecraft-server-spawn-ideas"><h3>Spawn ideas</h3><p>Make your spawn memorable.</p></a></div></section>
+
+<h2 id="faq">Questions, answered</h2>
+<details open><summary>How do I paste a schematic in Minecraft?</summary><div class="a"><p>Put the .schem or .schematic file in your WorldEdit schematics folder, stand where you want the build, then run //schem load &lt;name&gt; and //paste. Use //paste -a to skip air blocks and //undo if it lands in the wrong place.</p></div></details>
+<details><summary>Where is the WorldEdit schematics folder?</summary><div class="a"><p>On a Paper or Spigot server it is plugins/WorldEdit/schematics (or plugins/FastAsyncWorldEdit/schematics for FAWE). In singleplayer with the WorldEdit mod it is config/worldedit/schematics.</p></div></details>
+<details><summary>Why does my schematic paste in the wrong place?</summary><div class="a"><p>WorldEdit pastes relative to where you stood when the schematic was copied. Use //schem load, then stand where you want the copy origin, or rotate with //rotate before pasting.</p></div></details>
+<details><summary>Should I use WorldEdit or FastAsyncWorldEdit?</summary><div class="a"><p>For large builds such as spawns and maps, FastAsyncWorldEdit (FAWE) is much faster and less likely to lag or crash the server. The commands are the same.</p></div></details>
+</main>
+<footer><div class="wrap"><div class="fcols"><div><b>Services</b><a href="/minecraft-builder-for-hire">Minecraft builder for hire</a><a href="/minecraft-spawn-builds">Custom spawns &amp; hubs</a><a href="/minecraft-lobby-builds">Minecraft lobbies</a><a href="/custom-minecraft-maps">Custom Minecraft maps</a><a href="/creators">Maps for YouTubers</a></div><div><b>Buy builds</b><a href="/premade-minecraft-builds">Premade Minecraft builds</a><a href="/exclusive-minecraft-builds">Exclusive builds (sold once)</a><a href="/premade-vs-custom-minecraft-builds">Premade vs custom vs exclusive</a></div><div><b>Guides</b><a href="/minecraft-builder-cost">How much a Minecraft builder costs</a><a href="/how-to-hire-a-minecraft-builder">How to hire a Minecraft builder</a><a href="/fiverr-minecraft-builder-vs-build-team">Fiverr vs a build team</a><a href="/best-minecraft-build-teams">Best Minecraft build teams</a><a href="/how-to-paste-a-minecraft-schematic">How to paste a schematic</a><a href="/minecraft-server-spawn-ideas">Server spawn ideas</a></div><div><b>FWL Studios</b><a href="/">Home</a><a href="/about">About us</a><a href="/guides">All guides</a><a href="/terms">Terms of Service</a><a href="https://discord.gg/57sGRQnecb">Discord</a></div></div>
+<div class="fbot">© 2026 FWL Studios · Minecraft build team for servers and creators · Not affiliated with Mojang or Microsoft.</div></div></footer>
+</body>
+</html>
