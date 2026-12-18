@@ -1,10 +1,10 @@
 // FWL Studios Shop — front-end (accounts, shop, cart, PayPal checkout, seller dashboard, admin panel)
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
 const CFG = window.FWL_SHOP || {};
 const SITE = location.origin;
 const PAGE = document.body.dataset.page || "";
 const CONFIGURED = !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
+// Supabase is only downloaded once it is configured, so the shop works (catalogue, filters, cart) without it.
+const { createClient } = CONFIGURED ? await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm") : {};
 const sb = CONFIGURED ? createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
 
 export const CATEGORIES = { "spawn": "Spawns", "hubs": "Hubs & Lobbies", "survival-smp": "Survival / SMP", "skyblock": "SkyBlock", "prison": "Prison", "factions": "Factions", "arenas-pvp": "Arenas & PvP", "minigames": "BedWars & Minigames", "dungeons": "Dungeons & Boss Arenas", "rpg": "RPG", "exploration": "Exploration", "floating-islands": "Floating Islands", "assets": "Asset Packs", "bundles": "Bundles", "free": "Free Maps" };
@@ -86,33 +86,80 @@ async function navUser() {
     : `<a href="/account" class="navacct">Log in</a>`;
 }
 
-// ------------------------------------------------------------------ cards
+// ------------------------------------------------------------------ catalogue (Supabase when connected, otherwise /shop/builds.json)
+const CAT_SINGLE = {"spawn": "Spawn", "hubs": "Hub", "survival-smp": "SMP Spawn", "skyblock": "SkyBlock Spawn", "prison": "Prison Build", "factions": "Factions Spawn", "arenas-pvp": "PvP Arena", "minigames": "Minigame Map", "dungeons": "Dungeon", "rpg": "RPG Build", "exploration": "Exploration Map", "floating-islands": "Floating Island", "assets": "Asset Pack", "bundles": "Bundle", "free": "Free Map"};
+export const SIZES = { small: "Small", medium: "Medium", big: "Big", huge: "Huge", pack: "Pack" };
+const QUICK = { new: "New arrivals", sale: "On sale", exclusive: "Exclusive", free: "Free" };
+const NEW_DAYS = 30;
+// Same rules as size_bucket() in _shop_build.py
+export function sizeBucket(sz) {
+  const s = String(sz || "").toLowerCase();
+  const nums = (s.match(/\d+/g) || []).map(Number);
+  if (/pack|maps|arenas|mines|assets|koths|islands/.test(s)) return "pack";
+  if (nums.length >= 2) { const m = Math.max(nums[0], nums[1]); return m <= 200 ? "small" : m <= 450 ? "medium" : m <= 900 ? "big" : "huge"; }
+  return "";
+}
+let _catalog = null;
+async function getCatalog() {
+  if (_catalog) return _catalog;
+  _catalog = (async () => {
+    if (sb) { try { return await fetchApproved(); } catch (e) { console.warn("Supabase catalogue failed, using static list", e); } }
+    try { const r = await fetch("/shop/builds.json", { cache: "no-cache" }); if (r.ok) return (await r.json()).filter((b) => !b.status || b.status === "approved"); } catch (e) { void e; }
+    return [];
+  })();
+  return _catalog;
+}
+
+// ------------------------------------------------------------------ bundle deal: every 3 paid builds, the cheapest one is free
+export const DEAL = { every: 3, text: "Buy 3 builds, get the cheapest free" };
+export function applyDeal(items) {
+  const paid = items.filter((b) => Number(b.price) > 0);
+  const nFree = Math.floor(paid.length / DEAL.every);
+  const free = new Set([...paid].sort((a, b) => Number(a.price) - Number(b.price)).slice(0, nFree).map((b) => b.id));
+  const cents = (n) => Math.round(Number(n) * 100);
+  const subtotal = paid.reduce((s, b) => s + cents(b.price), 0);
+  const discount = paid.filter((b) => free.has(b.id)).reduce((s, b) => s + cents(b.price), 0);
+  const saleSavings = paid.reduce((s, b) => s + Math.max(0, cents(b.compare_price || 0) - cents(b.price)), 0);
+  const toNext = paid.length === 0 ? DEAL.every : (DEAL.every - (paid.length % DEAL.every)) % DEAL.every;
+  return { free, nFree, subtotal: subtotal / 100, discount: discount / 100, total: (subtotal - discount) / 100, savings: (discount + saleSavings) / 100, toNext, count: paid.length };
+}
+
+// ------------------------------------------------------------------ cards (keep identical to card() in _shop_build.py)
 export function card(b) {
   const img = (b.images && b.images[0]) || "/assets/img/e5af236e6c5c.jpg";
-  const sale = b.compare_price && Number(b.compare_price) > Number(b.price);
+  const price = Number(b.price), cp = Number(b.compare_price || 0);
+  const sale = cp > price;
   const sold = b.status === "sold";
-  return `<article class="pcard${sold ? " is-sold" : ""}" data-id="${esc(b.id)}">
-    <a href="/shop/${esc(b.slug)}" class="pimg"><img src="${esc(img)}" alt="${esc(b.title)} – premade Minecraft ${esc((CATEGORIES[b.category] || "build").toLowerCase())} by ${esc(b.seller_name || "FWL Studios")}" loading="lazy" width="640" height="400"></a>
-    <div class="pmeta">
-      <div class="badges">${sale ? '<span class="badge sale">Sale!</span>' : ""}${b.exclusive ? '<span class="badge excl">Exclusive · 1 copy</span>' : ""}${Number(b.price) === 0 ? '<span class="badge free">Free</span>' : ""}${sold ? '<span class="badge soldb">Sold</span>' : ""}</div>
-      <h3><a href="/shop/${esc(b.slug)}">${esc(b.title)}</a></h3>
-      <div class="prow"><span class="price">${sale ? `<s>${usd(b.compare_price)}</s> ` : ""}${usd(b.price)}</span>
-      ${sold ? "" : `<button class="btn mini add-cart" data-id="${esc(b.id)}" data-price="${esc(b.price)}">${Number(b.price) === 0 ? "Get free" : "Add to cart"}</button>`}</div>
-    </div></article>`;
+  const single = CAT_SINGLE[b.category] || "Build";
+  const sz = sizeBucket(b.size);
+  const tags = `<span class="ptag">${esc(single)}</span>${sz ? `<span class="ptag">${SIZES[sz]}</span>` : ""}`;
+  const flags = `${sale ? `<span class="poff">-${Math.round((1 - price / cp) * 100)}%</span>` : ""}${b.exclusive ? '<span class="pexcl">Exclusive</span>' : ""}${price === 0 ? '<span class="pfree">Free</span>' : ""}${sold ? '<span class="psold">Sold</span>' : ""}`;
+  return `<article class="pcard${sold ? " is-sold" : ""}" data-id="${esc(b.id)}"><a href="/shop/${esc(b.slug)}" class="pimg"><img src="${esc(img)}" alt="${esc(b.title)} – premade Minecraft ${esc(single.toLowerCase())} by ${esc(b.seller_name || "FWL Studios")}" loading="lazy" width="640" height="400"><span class="ptags">${tags}</span><span class="pflags">${flags}</span></a>
+<div class="pmeta"><h3><a href="/shop/${esc(b.slug)}">${esc(b.title)}</a></h3><p class="pdesc">${esc(b.short_desc || "")}</p>
+<div class="prow"><span class="price">${sale ? `<s>${usd(cp)}</s> ` : ""}${usd(price)}</span>${sold ? "" : `<button class="btn mini add-cart" data-id="${esc(b.id)}" data-price="${esc(b.price)}">${price === 0 ? "Get free" : "Add to cart"}</button>`}</div></div></article>`;
 }
 function bindAddButtons(root = document) {
   $$(".add-cart", root).forEach((btn) => {
     if (btn.dataset.bound) return; btn.dataset.bound = "1";
-    if (Number(btn.dataset.price) > 0 && cart.get().includes(btn.dataset.id)) btn.textContent = "In cart ✓";
+    if (Number(btn.dataset.price) > 0 && cart.get().includes(btn.dataset.id)) { btn.textContent = "In cart ✓"; btn.classList.add("incart"); }
     btn.addEventListener("click", async (e) => {
       e.preventDefault();
       const id = btn.dataset.id;
       if (Number(btn.dataset.price) === 0) return claimFree(id, btn);
-      cart.add(id); btn.textContent = "In cart ✓"; toast("Added to cart");
+      cart.add(id); syncAddButtons(); openDrawer();
     });
   });
 }
+function syncAddButtons() {
+  const ids = cart.get();
+  $$(".add-cart").forEach((btn) => {
+    if (Number(btn.dataset.price) === 0) return;
+    const on = ids.includes(btn.dataset.id);
+    btn.textContent = on ? "In cart ✓" : "Add to cart"; btn.classList.toggle("incart", on);
+  });
+}
 async function claimFree(id, btn) {
+  if (!sb) { toast("Free downloads open when accounts go live. Check back soon!", "err"); return; }
   const p = await getProfile();
   if (!p) { location.href = loginUrl(); return; }
   if (!p.confirmed) { toast("Please confirm your email first.", "err"); return; }
@@ -127,40 +174,187 @@ async function fetchApproved() {
   return data || [];
 }
 
-// ------------------------------------------------------------------ SHOP (catalog with filters)
+// ------------------------------------------------------------------ SHOP (catalogue with filters)
+const PROMO = `<div class="promo" role="note"><small>Limited deal</small><h3>Your 3rd build <span>free</span></h3><p>Add any 3 builds to your cart and the cheapest one is free. No code needed.</p><button type="button" class="btn gold" data-open-cart>Open my cart</button></div>`;
 async function pageShop() {
   const grid = $("#shop-grid"); if (!grid) return;
   bindAddButtons();
-  if (!sb) return; // static (pre-rendered) content stays
-  let all;
-  try { all = await fetchApproved(); } catch { return; }
-  const state = { cat: grid.dataset.cat || qs("category") || "", theme: grid.dataset.theme || qs("theme") || "", ver: grid.dataset.ver || qs("version") || "", q: qs("q") || "", sort: qs("sort") || "new" };
-  const search = $("#shop-search"), sort = $("#shop-sort"), count = $("#shop-count");
+  const all = await getCatalog();
+  const csv = (k) => (qs(k) || "").split(",").map((x) => x.trim()).filter(Boolean);
+  const state = {
+    category: new Set(grid.dataset.cat ? [grid.dataset.cat] : csv("category")),
+    theme: new Set(grid.dataset.theme ? [grid.dataset.theme] : csv("theme")),
+    version: new Set(grid.dataset.ver ? [grid.dataset.ver] : csv("version")),
+    size: new Set(csv("size")), quick: new Set(csv("quick")), q: qs("q") || "", sort: qs("sort") || "featured",
+  };
+  const search = $("#shop-search"), sort = $("#shop-sort"), count = $("#shop-count"), chipsEl = $("#active-chips");
   if (search) search.value = state.q; if (sort) sort.value = state.sort;
+  const now = Date.now();
+  const isNew = (b) => b.created_at && now - new Date(b.created_at).getTime() < NEW_DAYS * 864e5;
+  const label = { category: (v) => CATEGORIES[v], theme: (v) => THEMES[v], version: (v) => VERSIONS[v], size: (v) => SIZES[v], quick: (v) => QUICK[v] };
+  function matches(b, skip) {
+    const q = state.q.toLowerCase();
+    const hay = [b.title, b.short_desc, CATEGORIES[b.category], CAT_SINGLE[b.category], ...(b.themes || []).map((t) => THEMES[t]), SIZES[sizeBucket(b.size)], b.size].join(" ").toLowerCase();
+    return (skip === "category" || !state.category.size || state.category.has(b.category)) &&
+      (skip === "theme" || !state.theme.size || (b.themes || []).some((t) => state.theme.has(t))) &&
+      (skip === "version" || !state.version.size || (b.versions || []).some((v) => state.version.has(v))) &&
+      (skip === "size" || !state.size.size || state.size.has(sizeBucket(b.size))) &&
+      (!state.quick.has("new") || isNew(b)) && (!state.quick.has("sale") || Number(b.compare_price) > Number(b.price)) &&
+      (!state.quick.has("exclusive") || b.exclusive) && (!state.quick.has("free") || Number(b.price) === 0) &&
+      (!q || q.split(/\s+/).every((w) => hay.includes(w)));
+  }
+  function syncUrl() {
+    if (grid.dataset.static === "1") return; // category/theme/version pages keep their clean URL
+    const p = new URLSearchParams();
+    ["category", "theme", "version", "size", "quick"].forEach((k) => state[k].size && p.set(k, [...state[k]].join(",")));
+    if (state.q) p.set("q", state.q); if (state.sort !== "featured") p.set("sort", state.sort);
+    history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : "") + location.hash);
+  }
   function render() {
-    let list = all.filter((b) =>
-      (!state.cat || b.category === state.cat) && (!state.theme || (b.themes || []).includes(state.theme)) &&
-      (!state.ver || (b.versions || []).includes(state.ver)) &&
-      (!state.q || (b.title + " " + b.short_desc).toLowerCase().includes(state.q.toLowerCase())));
+    let list = all.filter((b) => matches(b));
     if (state.sort === "price-asc") list.sort((a, b) => a.price - b.price);
     else if (state.sort === "price-desc") list.sort((a, b) => b.price - a.price);
-    else if (state.sort === "popular") list.sort((a, b) => b.sales_count - a.sales_count);
-    grid.innerHTML = list.length ? list.map(card).join("") : `<div class="notice">No builds match these filters yet. <a href="/minecraft-builder-for-hire">Order a custom build</a> instead.</div>`;
+    else if (state.sort === "popular") list.sort((a, b) => (b.sales_count || 0) - (a.sales_count || 0));
+    else if (state.sort === "new") list.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    else list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || new Date(b.created_at) - new Date(a.created_at));
+    const cards = list.map(card);
+    if (cards.length >= 4) cards.splice(Math.min(8, cards.length), 0, PROMO);
+    grid.innerHTML = list.length ? cards.join("") : all.length
+      ? `<div class="notice empty-shop">No builds match these filters. <button type="button" class="link" data-clear>Clear filters</button> or <a href="/minecraft-builder-for-hire">order a custom build</a>.</div>`
+      : `<div class="notice empty-shop">New builds are being added. <a href="/minecraft-builder-for-hire">Order a custom build</a> or check back soon.</div>`;
     if (count) count.textContent = `${list.length} build${list.length === 1 ? "" : "s"}`;
-    $$(".chip[data-f]").forEach((c) => c.classList.toggle("on", state[c.dataset.f] === c.dataset.v));
+    // option state + live counts (each group counted with the other filters applied)
+    $$("[data-f][data-v]").forEach((el) => {
+      const f = el.dataset.f; if (!state[f]) return;
+      el.classList.toggle("on", state[f].has(el.dataset.v));
+      const c = $(".fc", el);
+      if (c && f !== "quick") c.textContent = all.filter((b) => matches(b, f) && (f === "category" ? b.category === el.dataset.v : f === "size" ? sizeBucket(b.size) === el.dataset.v : (b[f === "theme" ? "themes" : "versions"] || []).includes(el.dataset.v))).length;
+    });
+    const act = [];
+    ["quick", "category", "theme", "version", "size"].forEach((k) => state[k].forEach((v) => act.push(`<button type="button" class="achip" data-f="${k}" data-v="${esc(v)}">${esc(label[k](v) || v)} <span aria-hidden="true">×</span></button>`)));
+    if (state.q) act.push(`<button type="button" class="achip" data-f="q">“${esc(state.q)}” <span aria-hidden="true">×</span></button>`);
+    if (chipsEl) chipsEl.innerHTML = act.join("") + (act.length > 1 ? '<button type="button" class="link" data-clear>Clear all</button>' : "");
     bindAddButtons(grid);
+    syncUrl();
   }
-  $$(".chip[data-f]").forEach((c) => c.addEventListener("click", (e) => {
-    if (grid.dataset.static === "1" && c.getAttribute("href")) return; // category pages: real links for SEO
-    e.preventDefault(); state[c.dataset.f] = state[c.dataset.f] === c.dataset.v ? "" : c.dataset.v; render();
+  function clearAll() { ["category", "theme", "version", "size", "quick"].forEach((k) => state[k].clear()); state.q = ""; if (search) search.value = ""; render(); }
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-f][data-v], .achip, [data-clear], .ptag-btn, #f-clear, #f-toggle, .fmore");
+    if (!t) return;
+    if (t.matches("[data-clear], #f-clear")) { e.preventDefault(); return clearAll(); }
+    if (t.id === "f-toggle") { $("#shop-filters")?.classList.toggle("open"); return; }
+    if (t.classList.contains("fmore")) { const l = t.previousElementSibling; l.classList.toggle("short"); t.textContent = l.classList.contains("short") ? "Show all" : "Show less"; return; }
+    if (t.classList.contains("ptag-btn")) { state.q = t.dataset.q; if (search) search.value = state.q; render(); grid.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    if (t.classList.contains("achip") && t.dataset.f === "q") { state.q = ""; if (search) search.value = ""; return render(); }
+    const f = t.dataset.f; if (!state[f] || !(state[f] instanceof Set)) return;
+    e.preventDefault();
+    const v = t.dataset.v;
+    if (t.classList.contains("ctile")) { state.category.clear(); state.category.add(v); render(); grid.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    state[f].has(v) ? state[f].delete(v) : state[f].add(v);
+    render();
+  });
+  // search inside a long filter list (themes)
+  $$(".fsearch").forEach((inp) => inp.addEventListener("input", () => {
+    const q = inp.value.toLowerCase(), list = inp.nextElementSibling;
+    list.classList.toggle("short", !q);
+    $$(".fopt", list).forEach((o) => { o.hidden = !!q && !o.textContent.toLowerCase().includes(q); });
   }));
-  search && search.addEventListener("input", () => { state.q = search.value.trim(); render(); });
+  let tmr; search && search.addEventListener("input", () => { clearTimeout(tmr); tmr = setTimeout(() => { state.q = search.value.trim(); render(); }, 120); });
+  search && search.addEventListener("keydown", (e) => { if (e.key === "Enter") grid.scrollIntoView({ behavior: "smooth", block: "start" }); });
   sort && sort.addEventListener("change", () => { state.sort = sort.value; render(); });
   render();
-  // featured + recent rows on the main shop page
-  const feat = $("#shop-featured"), rec = $("#shop-recent");
-  if (feat) { const f = all.filter((b) => b.featured).slice(0, 8); feat.innerHTML = f.map(card).join(""); feat.closest("section").hidden = !f.length; bindAddButtons(feat); }
-  if (rec) { rec.innerHTML = all.slice(0, 6).map(card).join(""); rec.closest("section").hidden = !all.length; bindAddButtons(rec); }
+}
+
+// ------------------------------------------------------------------ CART DRAWER (slides in on every shop page)
+function drawerEl() {
+  let d = $("#cart-drawer");
+  if (d) return d;
+  d = document.createElement("div");
+  d.id = "cart-drawer"; d.className = "drawer"; d.hidden = true;
+  d.innerHTML = `<div class="dshade" data-close></div><aside class="dpanel" role="dialog" aria-modal="true" aria-labelledby="dtitle"><div class="dhead"><h2 id="dtitle">Your cart</h2><button type="button" class="dx" data-close aria-label="Close cart">×</button></div><div class="dbody"></div></aside>`;
+  document.body.appendChild(d);
+  d.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close]")) return closeDrawer();
+    const rm = e.target.closest(".drm"); if (rm) { cart.remove(rm.dataset.id); syncAddButtons(); return renderDrawer(); }
+    const up = e.target.closest(".dup-add"); if (up) { cart.add(up.dataset.id); syncAddButtons(); return renderDrawer(); }
+    const pol = e.target.closest("[data-policy]"); if (pol) { e.preventDefault(); openPolicies(pol.dataset.policy); }
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !d.hidden) closeDrawer(); });
+  return d;
+}
+export async function openDrawer() {
+  const d = drawerEl(); d.hidden = false; document.documentElement.classList.add("noscroll");
+  requestAnimationFrame(() => d.classList.add("show"));
+  await renderDrawer(); $(".dx", d)?.focus();
+}
+function closeDrawer() {
+  const d = $("#cart-drawer"); if (!d) return;
+  d.classList.remove("show"); document.documentElement.classList.remove("noscroll");
+  setTimeout(() => { d.hidden = true; }, 220);
+}
+function dealBar(dl) {
+  const pct = dl.count === 0 ? 0 : dl.toNext === 0 ? 100 : ((DEAL.every - dl.toNext) / DEAL.every) * 100;
+  const msg = dl.toNext === 0 && dl.count
+    ? `<b>${dl.nFree} free build${dl.nFree > 1 ? "s" : ""} unlocked!</b> Add ${DEAL.every} more for another one.`
+    : `Add <b>${dl.toNext} more build${dl.toNext > 1 ? "s" : ""}</b> and the cheapest is free`;
+  return `<div class="dealbar"><p>${msg}</p><div class="dbar"><div style="width:${pct}%"></div></div></div>`;
+}
+async function renderDrawer() {
+  const d = drawerEl(), body = $(".dbody", d);
+  const all = await getCatalog();
+  const ids = cart.get();
+  const items = ids.map((id) => all.find((b) => b.id === id)).filter((b) => b && Number(b.price) > 0 && b.status !== "sold");
+  if (items.length !== ids.length && all.length) cart.set(items.map((b) => b.id));
+  const dl = applyDeal(items);
+  $("#dtitle", d).innerHTML = `Your cart <span class="dcount">${items.length}</span>`;
+  if (!items.length) {
+    body.innerHTML = `${dealBar(dl)}<div class="dempty"><p>Your cart is empty.</p><a class="btn gold" href="/shop/">Browse builds</a></div>${upsell(all, ids, items)}`;
+    return;
+  }
+  body.innerHTML = `${dealBar(dl)}<ul class="ditems">${items.map((b) => `<li><img src="${esc((b.images || [])[0] || "/assets/img/e5af236e6c5c.jpg")}" alt=""><div><a href="/shop/${esc(b.slug)}">${esc(b.title)}</a><small>${esc(CAT_SINGLE[b.category] || "")}${b.exclusive ? " · Exclusive" : ""}</small>
+    <span class="dprice">${dl.free.has(b.id) ? `<s>${usd(b.price)}</s> <b class="freetag">FREE · 3 for 2</b>` : `${Number(b.compare_price) > Number(b.price) ? `<s>${usd(b.compare_price)}</s> ` : ""}${usd(b.price)}`}</span></div>
+    <button type="button" class="drm" data-id="${esc(b.id)}" aria-label="Remove ${esc(b.title)}">×</button></li>`).join("")}</ul>
+    ${upsell(all, ids, items)}
+    <div class="dsum"><div><span>Subtotal</span><span>${usd(dl.subtotal)}</span></div>${dl.discount ? `<div class="disc"><span>3 for 2 discount</span><span>−${usd(dl.discount)}</span></div>` : ""}
+    <div class="dtotal"><span>Total</span><b>${usd(dl.total)}</b></div>${dl.savings ? `<p class="saved">You save ${usd(dl.savings)}</p>` : ""}
+    <a class="btn gold block" href="/cart">Checkout</a><p class="dtrust"><span>⚡ Instant download</span><span>🔒 Secure checkout</span></p>
+    <p class="dpol">By checking out you agree to our <a href="/terms" data-policy="terms">Terms</a>, <a href="/terms#refunds" data-policy="refunds">Refund policy</a> and <a href="/terms#s14" data-policy="privacy">Privacy policy</a>.</p></div>`;
+}
+function upsell(all, ids, items) {
+  const cats = new Set(items.map((b) => b.category));
+  const pool = all.filter((b) => !ids.includes(b.id) && Number(b.price) > 0 && b.status !== "sold");
+  const pick = [...pool.filter((b) => cats.has(b.category)), ...pool.filter((b) => !cats.has(b.category))].slice(0, 3);
+  if (!pick.length) return "";
+  const dl = applyDeal(items);
+  const head = items.length && dl.toNext ? `Add ${dl.toNext} more · cheapest one free` : "You might also like";
+  return `<div class="dup"><h3>${head}</h3>${pick.map((b) => `<div class="dupi"><img src="${esc((b.images || [])[0] || "/assets/img/e5af236e6c5c.jpg")}" alt=""><div><a href="/shop/${esc(b.slug)}">${esc(b.title)}</a><span>${usd(b.price)}</span></div><button type="button" class="dup-add" data-id="${esc(b.id)}" aria-label="Add ${esc(b.title)} to cart">+</button></div>`).join("")}</div>`;
+}
+
+// ------------------------------------------------------------------ POLICIES (modal with Terms, Refund, Privacy, Contact from /terms)
+const POLICIES = { refunds: ["Refund policy", "#refunds"], privacy: ["Privacy policy", "#s14"], terms: ["Terms of Service", "all"], contact: ["Contact", "#s19"] };
+let _terms = null;
+async function openPolicies(which = "terms") {
+  let dlg = $("#policy-dlg");
+  if (!dlg) {
+    dlg = document.createElement("dialog"); dlg.id = "policy-dlg"; dlg.className = "dlg policy";
+    dlg.innerHTML = `<div class="polhead"><h2>Terms and policies</h2><button type="button" class="dx" aria-label="Close">×</button></div><label class="fine">Policy <select id="pol-sel">${Object.entries(POLICIES).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join("")}</select></label><div class="polbody"></div>`;
+    document.body.appendChild(dlg);
+    $(".dx", dlg).onclick = () => dlg.close();
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    $("#pol-sel", dlg).onchange = (e) => showPolicy(e.target.value);
+  }
+  $("#pol-sel", dlg).value = which; dlg.showModal(); await showPolicy(which);
+}
+async function showPolicy(which) {
+  const body = $("#policy-dlg .polbody");
+  body.innerHTML = '<p class="fine">Loading…</p>';
+  try {
+    if (!_terms) { const r = await fetch("/terms"); _terms = new DOMParser().parseFromString(await r.text(), "text/html"); }
+    const sel = POLICIES[which][1];
+    const nodes = sel === "all" ? $$("section[id^='s'], section#refunds", _terms) : [$(sel, _terms)].filter(Boolean);
+    body.innerHTML = nodes.map((n) => n.outerHTML).join("") || '<p>See our <a href="/terms">Terms of Service</a>.</p>';
+    body.scrollTop = 0;
+  } catch { body.innerHTML = '<p>Could not load. Read our <a href="/terms">Terms of Service</a>.</p>'; }
 }
 
 // ------------------------------------------------------------------ PRODUCT
@@ -170,7 +364,13 @@ async function pageProduct() {
   $$(".thumbs img", root).forEach((t) => t.addEventListener("click", () => { $(".gmain img", root).src = t.dataset.full; $(".gmain img", root).alt = t.alt; }));
   const id = root.dataset.id;
   const btn = $("#buy-btn");
-  if (!sb) return;
+  if (!sb) {
+    const price = Number($(".bigprice", root)?.dataset.price ?? (btn && /free/i.test(btn.textContent) ? 0 : 1));
+    btn && btn.addEventListener("click", () => { if (price === 0) return claimFree(id, btn); cart.add(id); location.href = "/cart"; });
+    const add = $("#add-btn");
+    add && add.addEventListener("click", () => { cart.add(id); add.textContent = "In cart ✓"; openDrawer(); });
+    return;
+  }
   // live status (sold / price changes)
   const { data: b } = await sb.from("builds").select(COLS).eq("id", id).maybeSingle();
   if (!b || b.status !== "approved") {
@@ -188,7 +388,7 @@ async function pageProduct() {
     cart.add(id); location.href = "/cart";
   });
   const add = $("#add-btn");
-  add && add.addEventListener("click", () => { cart.add(id); add.textContent = "In cart ✓"; toast("Added to cart"); });
+  add && add.addEventListener("click", () => { cart.add(id); add.textContent = "In cart ✓"; openDrawer(); });
 }
 
 // Fallback renderer for builds that don't have a pre-rendered page yet (/build?b=slug)
@@ -225,33 +425,39 @@ function loadPayPal() {
 }
 async function pageCart() {
   const el = $("#cart"); if (!el) return;
-  if (!sb) return notConfigured(el);
+  const all = await getCatalog();
   const ids = cart.get();
-  if (!ids.length) { el.innerHTML = `<div class="empty"><h2>Your cart is empty</h2><p>Find a spawn, hub or map for your server.</p><a class="btn gold" href="/shop/">Browse the shop</a></div>`; return; }
-  const { data } = await sb.from("builds").select(COLS).in("id", ids);
-  const found = (data || []);
-  const avail = found.filter((b) => b.status === "approved" && Number(b.price) > 0);
-  const gone = ids.filter((id) => !avail.find((b) => b.id === id));
-  if (gone.length) cart.set(avail.map((b) => b.id));
-  const total = avail.reduce((s, b) => s + Math.round(Number(b.price) * 100), 0) / 100;
+  if (!ids.length) { el.innerHTML = `<div class="empty"><h2>Your cart is empty</h2><p>Find a spawn, hub or map for your server. ${esc(DEAL.text)}.</p><a class="btn gold" href="/shop/">Browse the shop</a></div>`; return; }
+  const avail = ids.map((id) => all.find((b) => b.id === id)).filter((b) => b && Number(b.price) > 0 && b.status !== "sold");
+  const gone = ids.length - avail.length;
+  if (gone && all.length) cart.set(avail.map((b) => b.id));
+  const dl = applyDeal(avail);
   el.innerHTML = `<div class="cartgrid"><div>
-    ${gone.length ? `<div class="notice">${gone.length} item(s) were removed because they were sold or are no longer available.</div>` : ""}
-    ${avail.map((b) => `<div class="citem"><img src="${esc((b.images || [])[0] || "/assets/img/e5af236e6c5c.jpg")}" alt=""><div><a href="/shop/${esc(b.slug)}"><b>${esc(b.title)}</b></a><small>${esc(CATEGORIES[b.category] || "")}${b.exclusive ? " · Exclusive, 1 copy" : ""}</small></div><span class="price">${usd(b.price)}</span><button class="link rm" data-id="${esc(b.id)}" aria-label="Remove ${esc(b.title)}">Remove</button></div>`).join("")}
-    </div><aside class="checkout"><h2>Order summary</h2><div class="sumrow"><span>Total</span><b>${usd(total)}</b></div><div id="pay-area"></div>
-    <p class="fine">Instant download after payment. Files are delivered in your <a href="/purchases">purchases</a> and by email.</p></aside></div>`;
+    ${dealBar(dl)}
+    ${gone && all.length ? `<div class="notice">${gone} item(s) were removed because they were sold or are no longer available.</div>` : ""}
+    ${avail.map((b) => `<div class="citem"><img src="${esc((b.images || [])[0] || "/assets/img/e5af236e6c5c.jpg")}" alt=""><div><a href="/shop/${esc(b.slug)}"><b>${esc(b.title)}</b></a><small>${esc(CATEGORIES[b.category] || "")}${b.exclusive ? " · Exclusive, 1 copy" : ""}</small></div><span class="price">${dl.free.has(b.id) ? `<s>${usd(b.price)}</s> <b class="freetag">FREE</b>` : usd(b.price)}</span><button class="link rm" data-id="${esc(b.id)}" aria-label="Remove ${esc(b.title)}">Remove</button></div>`).join("")}
+    </div><aside class="checkout"><h2>Order summary</h2>
+    <div class="sumrow sm"><span>Subtotal (${avail.length} build${avail.length === 1 ? "" : "s"})</span><span>${usd(dl.subtotal)}</span></div>
+    ${dl.discount ? `<div class="sumrow sm disc"><span>3 for 2 discount</span><span>−${usd(dl.discount)}</span></div>` : ""}
+    <div class="sumrow"><span>Total</span><b>${usd(dl.total)}</b></div>${dl.savings ? `<p class="saved">Total savings ${usd(dl.savings)}</p>` : ""}
+    <div id="pay-area"></div>
+    <p class="fine">Instant download after payment. Files are delivered in your <a href="/purchases">purchases</a> and by email.</p>
+    <p class="fine">By paying you agree to our <a href="/terms" data-policy="terms">Terms</a>, <a href="/terms#refunds" data-policy="refunds">Refund policy</a> and <a href="/terms#s14" data-policy="privacy">Privacy policy</a>.</p></aside></div>`;
   $$(".rm", el).forEach((b) => b.addEventListener("click", () => { cart.remove(b.dataset.id); pageCart(); }));
+  $$("[data-policy]", el).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openPolicies(a.dataset.policy); }));
   if (!avail.length) return;
   const pay = $("#pay-area");
+  if (!sb || !CFG.paypalClientId) { pay.innerHTML = `<button class="btn gold block" disabled>Checkout opens soon</button><p class="fine">Payments are being connected. Your cart is saved on this device.</p>`; return; }
   const p = await getProfile();
   if (!p) { pay.innerHTML = `<a class="btn gold block" href="${loginUrl("/cart")}">Log in to check out</a><p class="fine">New here? Creating an account takes 30 seconds.</p>`; return; }
   if (!p.confirmed) { pay.innerHTML = `<div class="notice">Confirm your email to check out. <button class="link" id="resend">Resend email</button></div>`; $("#resend").onclick = () => resendConfirm(p.email); return; }
-  if (!CFG.paypalClientId) { pay.innerHTML = `<div class="notice">Checkout is being set up. Please try again soon.</div>`; return; }
   pay.innerHTML = `<div id="paypal-buttons"></div><div id="pay-msg" class="fine"></div>`;
   try { await loadPayPal(); } catch (e) { pay.innerHTML = `<div class="notice">${esc(e.message)}</div>`; return; }
   window.paypal.Buttons({
     style: { layout: "vertical", color: "gold", shape: "rect", label: "pay" },
+    // NOTE: the "shop" edge function must apply the same 3-for-2 rule (applyDeal) when it prices the order.
     createOrder: async () => {
-      try { const o = await api("create_order", { items: avail.map((b) => b.id) }); return o.id; }
+      try { const o = await api("create_order", { items: avail.map((b) => b.id), deal: "3for2" }); return o.id; }
       catch (e) { toast(friendly(e), "err"); if (e.status === 409) setTimeout(() => pageCart(), 1500); throw e; }
     },
     onApprove: async (d) => {
@@ -263,7 +469,6 @@ async function pageCart() {
   }).render("#paypal-buttons");
 }
 
-// ------------------------------------------------------------------ ACCOUNT (login / register / reset)
 async function resendConfirm(email) {
   try { const { error } = await sb.auth.resend({ type: "signup", email, options: { emailRedirectTo: SITE + "/account?confirmed=1" } }); if (error) throw error; toast("Confirmation email sent. Check your inbox."); }
   catch (e) { toast(friendly(e), "err"); }
@@ -655,4 +860,10 @@ async function adminUsers(box) {
 const PAGES = { shop: pageShop, product: pageProduct, build: pageBuildFallback, cart: pageCart, account: pageAccount, purchases: pagePurchases, sell: pageSell, admin: pageAdmin };
 updateCartBadge();
 navUser().catch(() => {});
+document.addEventListener("click", (e) => {
+  const t = e.target.closest(".navcart, [data-open-cart]");
+  if (!t || PAGE === "cart") return;
+  e.preventDefault(); openDrawer();
+});
+window.addEventListener("storage", (e) => { if (e.key === CART_KEY) { updateCartBadge(); syncAddButtons(); } });
 (PAGES[PAGE] || (async () => {}))().catch((e) => { console.error(e); toast(friendly(e), "err"); });

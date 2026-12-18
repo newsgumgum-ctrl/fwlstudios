@@ -112,6 +112,37 @@ def money(n):
     return "FREE" if n == 0 else "$%.2f" % n
 
 
+# Size buckets used by the filters (same rules as size_bucket() in shop.js)
+SIZES = {"small": "Small", "medium": "Medium", "big": "Big", "huge": "Huge", "pack": "Pack"}
+
+
+ALL_BUILDS = []
+
+
+def size_bucket(sz):
+    s = (sz or "").lower()
+    nums = [int(n) for n in re.findall(r"\d+", s)]
+    if re.search(r"pack|maps|arenas|mines|assets|koths|islands", s):
+        return "pack"
+    if len(nums) >= 2:
+        m = max(nums[:2])
+        return "small" if m <= 200 else "medium" if m <= 450 else "big" if m <= 900 else "huge"
+    return ""
+
+
+# Deal shown everywhere in the shop: every 3 paid builds in the cart, the cheapest one is free.
+DEAL_TEXT = "Buy 3 builds, get the cheapest free"
+CAT_IMG = {"spawn": "future", "hubs": "temple", "survival-smp": "valley", "skyblock": "candyisle", "prison": "construct",
+           "factions": "medieval", "arenas-pvp": "candycastle", "minigames": "race", "dungeons": "volcano", "rpg": "wizard",
+           "exploration": "kraken", "floating-islands": "candyisle", "assets": "barn", "bundles": "candyplaza", "free": "farm"}
+TILE_CATS = ["spawn", "hubs", "survival-smp", "skyblock", "prison", "arenas-pvp", "minigames", "dungeons", "bundles"]
+POPULAR = ["Spawn", "Lobby", "Medieval", "Halloween", "Boss", "PvP"]
+ANNOUNCE_ITEMS = [f"{DEAL_TEXT} · no code needed", "Instant download after checkout", "Exclusive builds are sold only once",
+                  "Custom build? Free quote in 24h"]
+ANNOUNCE = ('<div class="announce" aria-label="Shop offers"><div class="atrack">' +
+            "".join(f"<span>{esc(t)}</span>" for t in ANNOUNCE_ITEMS * 4) + "</div></div>")
+
+
 def nav_html(active=""):
     items = nav_links(active)
     return f"""<nav class="top"><div class="wrap"><a class="brand" href="/"><img src="{LOGO}" alt="FWL Studios logo" width="34" height="34"><span>FWL Studios</span></a>
@@ -158,6 +189,7 @@ def doc(path, title, desc, body, page, graph=None, index=True, og=None, active="
 {ld({"@context": "https://schema.org", "@graph": g})}
 </head>
 <body data-page="{page}">
+{ANNOUNCE}
 {nav_html(active)}
 {body}
 {foot_html()}
@@ -177,24 +209,64 @@ def crumbs(items):
 
 
 def card(b):
+    """Product card. Keep the markup identical to card() in shop.js."""
     im = (b.get("images") or [None])[0] or img("future")
-    sale = b.get("compare_price") and float(b["compare_price"]) > float(b["price"])
-    cat = CATS.get(b["category"], ("Build", "Build"))[1].lower()
-    badges = ('<span class="badge sale">Sale!</span>' if sale else "") + ('<span class="badge excl">Exclusive · 1 copy</span>' if b.get("exclusive") else "") + \
-             ('<span class="badge free">Free</span>' if float(b["price"]) == 0 else "")
-    return f"""<article class="pcard" data-id="{esc(b['id'])}"><a href="/shop/{esc(b['slug'])}" class="pimg"><img src="{esc(im)}" alt="{esc(b['title'])} – premade Minecraft {esc(cat)} by {esc(b.get('seller_name') or 'FWL Studios')}" loading="lazy" width="640" height="400"></a>
-<div class="pmeta"><div class="badges">{badges}</div><h3><a href="/shop/{esc(b['slug'])}">{esc(b['title'])}</a></h3>
-<div class="prow"><span class="price">{('<s>' + money(b['compare_price']) + '</s> ') if sale else ''}{money(b['price'])}</span><button class="btn mini add-cart" data-id="{esc(b['id'])}" data-price="{esc(str(b['price']))}">{'Get free' if float(b['price']) == 0 else 'Add to cart'}</button></div></div></article>"""
+    price = float(b["price"]); cp = float(b.get("compare_price") or 0)
+    sale = cp > price
+    cat_name, cat_single = CATS.get(b["category"], ("Build", "Build"))[:2]
+    sb = size_bucket(b.get("size"))
+    tags = f'<span class="ptag">{esc(cat_single)}</span>' + (f'<span class="ptag">{esc(SIZES[sb])}</span>' if sb else "")
+    flags = (f'<span class="poff">-{round((1 - price / cp) * 100)}%</span>' if sale else "") + \
+            ('<span class="pexcl">Exclusive</span>' if b.get("exclusive") else "") + ('<span class="pfree">Free</span>' if price == 0 else "")
+    return f"""<article class="pcard" data-id="{esc(b['id'])}"><a href="/shop/{esc(b['slug'])}" class="pimg"><img src="{esc(im)}" alt="{esc(b['title'])} – premade Minecraft {esc(cat_single.lower())} by {esc(b.get('seller_name') or 'FWL Studios')}" loading="lazy" width="640" height="400"><span class="ptags">{tags}</span><span class="pflags">{flags}</span></a>
+<div class="pmeta"><h3><a href="/shop/{esc(b['slug'])}">{esc(b['title'])}</a></h3><p class="pdesc">{esc(b.get('short_desc') or '')}</p>
+<div class="prow"><span class="price">{('<s>' + money(cp) + '</s> ') if sale else ''}{money(price)}</span><button class="btn mini add-cart" data-id="{esc(b['id'])}" data-price="{esc(str(b['price']))}">{'Get free' if price == 0 else 'Add to cart'}</button></div></div></article>"""
 
 
-def chips(kind, mapping, active, base):
-    return '<div class="chips">' + "".join(
-        f'<a class="chip{" on" if k == active else ""}" data-f="{kind}" data-v="{esc(k)}" href="/shop/{base}/{esc(k)}">{esc(v if isinstance(v, str) else v[0])}</a>' for k, v in mapping.items()) + "</div>"
+def _count(builds, key, k):
+    if key == "category": return sum(1 for b in builds if b.get("category") == k)
+    if key == "size": return sum(1 for b in builds if size_bucket(b.get("size")) == k)
+    return sum(1 for b in builds if k in (b.get(key) or []))
 
 
-def filters(cat="", theme="", ver=""):
-    return f"""<aside class="filters"><h2>Categories</h2>{chips("cat", CATS, cat, "category")}
-<h2>Themes</h2>{chips("theme", THEMES, theme, "theme")}<h2>Versions</h2>{chips("ver", VERSIONS, ver, "version")}</aside>"""
+def flist(kind, key, mapping, active, base, builds, collapse=False):
+    rows = "".join(
+        f'<a class="fopt{" on" if k == active else ""}" data-f="{kind}" data-v="{esc(k)}"'
+        + (f' href="/shop/{base}/{esc(k)}"' if base else ' href="#"')
+        + f'><span class="box"></span><span class="fl">{esc(v if isinstance(v, str) else v[0])}</span><span class="fc">{_count(builds, key, k)}</span></a>'
+        for k, v in mapping.items())
+    search = f'<input class="fsearch" type="search" placeholder="Search {kind}s…" aria-label="Search {kind}s">' if collapse else ""
+    more = '<button type="button" class="link fmore">Show all</button>' if collapse else ""
+    return f'{search}<div class="flist{" short" if collapse else ""}">{rows}</div>{more}'
+
+
+def filters(builds, cat="", theme="", ver=""):
+    builds = ALL_BUILDS or builds
+    size_chips = "".join(f'<button type="button" class="chip" data-f="size" data-v="{k}">{v}</button>' for k, v in SIZES.items())
+    quick = "".join(f'<button type="button" class="chip" data-f="quick" data-v="{k}">{v}</button>'
+                    for k, v in [("new", "New arrivals"), ("sale", "On sale"), ("exclusive", "Exclusive"), ("free", "Free")])
+    return f"""<aside class="filters" id="shop-filters" aria-label="Filters"><div class="fhead"><b>Filters</b><button type="button" class="link" id="f-clear">Clear all</button></div>
+<div class="fgroup"><h3>Quick filters</h3><div class="chips">{quick}</div></div>
+<div class="fgroup"><h3>Size</h3><div class="chips">{size_chips}</div></div>
+<div class="fgroup"><h3>Category</h3>{flist("category", "category", CATS, cat, "category", builds)}</div>
+<div class="fgroup"><h3>Theme</h3>{flist("theme", "themes", THEMES, theme, "theme", builds, collapse=True)}</div>
+<div class="fgroup"><h3>Version</h3>{flist("version", "versions", VERSIONS, ver, "version", builds)}</div></aside>"""
+
+
+def tiles(builds):
+    out = []
+    for k in TILE_CATS:
+        name = CATS[k][0]; n = _count(builds, "category", k)
+        first = next((b for b in builds if b.get("category") == k and b.get("images")), None)
+        bg = first["images"][0] if first else img(CAT_IMG[k])
+        out.append(f'<a class="ctile" href="/shop/category/{k}" data-f="category" data-v="{k}" style="--bg:url({esc(bg)})"><b>{esc(name)}</b><span>{n} build{"s" if n != 1 else ""}</span></a>')
+    return '<div class="ctiles">' + "".join(out) + "</div>"
+
+
+def search_box():
+    tags = "".join(f'<button type="button" class="ptag-btn" data-q="{esc(t)}">{esc(t)}</button>' for t in POPULAR)
+    return f"""<div class="hsearch"><input id="shop-search" type="search" placeholder="Search builds, themes, sizes…" aria-label="Search builds" autocomplete="off">
+<div class="popular"><span>Popular:</span>{tags}</div></div>"""
 
 
 def faq_block(faqs):
@@ -222,10 +294,18 @@ CUSTOM_CTA = f"""<section class="cta"><h2>Need something unique?</h2><p>Our team
 
 
 def grid(builds, cat="", theme="", ver="", static=False):
-    inner = "".join(card(b) for b in builds) or '<div class="notice">New builds are being added. <a href="/minecraft-builder-for-hire">Order a custom build</a> or check back soon.</div>'
-    return f"""<div><div class="toolbar"><input id="shop-search" type="search" placeholder="Search builds…" aria-label="Search builds"><span id="shop-count">{len(builds)} build{'s' if len(builds) != 1 else ''}</span>
-<select id="shop-sort" aria-label="Sort"><option value="new">Newest</option><option value="popular">Best selling</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></div>
+    inner = "".join(card(b) for b in builds) or '<div class="notice empty-shop">New builds are being added. <a href="/minecraft-builder-for-hire">Order a custom build</a> or check back soon.</div>'
+    return f"""<div class="shopmain"><div class="toolbar"><button type="button" class="btn line mini" id="f-toggle" aria-controls="shop-filters">Filters</button><span id="shop-count">{len(builds)} build{'s' if len(builds) != 1 else ''}</span><div id="active-chips" class="achips"></div>
+<label class="sortl">Sort <select id="shop-sort" aria-label="Sort"><option value="featured">Featured</option><option value="new">Newest</option><option value="popular">Best selling</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></label></div>
 <div class="pgrid" id="shop-grid" data-cat="{esc(cat)}" data-theme="{esc(theme)}" data-ver="{esc(ver)}" data-static="{'1' if static else '0'}">{inner}</div></div>"""
+
+
+def public_build(b):
+    keys = ("id", "slug", "title", "short_desc", "price", "compare_price", "category", "themes", "versions", "size", "images",
+            "exclusive", "status", "featured", "sales_count", "seller_name", "created_at")
+    o = {k: b.get(k) for k in keys}
+    o["images"] = (b.get("images") or [])[:1]
+    return o
 
 
 # ------------------------------------------------------------------ pages
@@ -233,11 +313,11 @@ def shop_index(builds):
     ch, cj = crumbs([("Shop", "/shop/")])
     fh, fj = faq_block(SHOP_FAQ)
     feat = [b for b in builds if b.get("featured")][:8]
-    body = f"""<header class="shophero" style="--hero:url({img('temple')})"><div class="shopwrap">{ch}<span class="kicker">Minecraft premade build store</span>
-<h1>Minecraft build shop</h1><p class="lead">Premade and exclusive Minecraft spawns, hubs, lobbies, arenas and maps, ready to paste on your server today. Instant download after PayPal checkout.</p>{PERKS}</div></header>
+    body = f"""<header class="shophero" style="--hero:url({img('temple')})"><div class="shopwrap">{ch}<div class="herogrid"><div><span class="kicker">Minecraft premade build store</span>
+<h1>Minecraft build shop</h1><p class="lead">Spawns, hubs, lobbies, arenas and maps, ready to paste on your server today. Instant download after checkout.</p></div>{search_box()}</div>{tiles(builds)}</div></header>
 <main class="shopwrap">
-<section class="shopsec" {'hidden' if not feat else ''}><h2>Featured builds</h2><p class="sub">Top picks from FWL Studios.</p><div class="pgrid" id="shop-featured">{''.join(card(b) for b in feat)}</div></section>
-<div class="shoplayout">{filters()}{grid(builds)}</div>
+<div class="shoplayout">{filters(builds)}{grid(builds)}</div>
+{PERKS}
 {HOW}
 <section class="shopsec seo-copy"><h2>Premade Minecraft builds, made by pros</h2>
 <p>The FWL Studios shop sells ready-made Minecraft builds for server owners and creators: <a href="/shop/category/spawn">server spawns</a>, <a href="/shop/category/hubs">hubs and lobbies</a>, <a href="/shop/category/skyblock">SkyBlock islands</a>, <a href="/shop/category/prison">prison mines</a>, <a href="/shop/category/arenas-pvp">PvP arenas</a> and <a href="/shop/category/bundles">bundles</a>. Every build is reviewed by our team before it goes live, so you get clean files that paste without problems.</p>
@@ -249,26 +329,26 @@ def shop_index(builds):
                               {"@type": "CollectionPage", "@id": SITE + "/shop/", "name": "Minecraft build shop", "isPartOf": {"@id": SITE + "/#site"}}])
 
 
-def list_page(kind, key, builds):
+def list_page(kind, key, builds, all_builds=None):
     if kind == "category":
         name, single, h1, intro = CATS[key]
         title = f"{h1} – Instant Download | FWL Studios"
         desc = f"{h1}. {intro[:110].rsplit(' ', 1)[0]}… Instant download, PayPal checkout."
-        flt = filters(cat=key)
+        flt = filters(builds, cat=key)
         args = dict(cat=key)
     elif kind == "theme":
         name = THEMES[key]; h1 = f"{name} Minecraft Builds for Sale"
         intro = f"Premade {name.lower()} Minecraft builds: spawns, hubs, arenas and maps with a {name.lower()} theme, ready to paste on your server. Pick a premade build or an exclusive one sold only once."
         title = f"{h1} – Spawns, Hubs & Maps | FWL Studios"; desc = intro[:155]
-        flt = filters(theme=key); args = dict(theme=key)
+        flt = filters(builds, theme=key); args = dict(theme=key)
     else:
         name = VERSIONS[key]; h1 = f"Minecraft Builds for {name}"
         intro = f"Premade Minecraft spawns, hubs and maps compatible with {name}. Every build lists the versions it supports so it pastes cleanly on your server."
         title = f"{h1} – Premade Spawns & Hubs | FWL Studios"; desc = intro[:155]
-        flt = filters(ver=key); args = dict(ver=key)
+        flt = filters(builds, ver=key); args = dict(ver=key)
     path = f"/shop/{kind}/{key}"
     ch, cj = crumbs([("Shop", "/shop/"), (name, path)])
-    body = f"""<header class="shophero" style="--hero:url({img('medieval')})"><div class="shopwrap">{ch}<span class="kicker">FWL Studios build shop</span><h1>{esc(h1)}</h1><p class="lead">{esc(intro)}</p></div></header>
+    body = f"""<header class="shophero" style="--hero:url({img('medieval')})"><div class="shopwrap">{ch}<div class="herogrid"><div><span class="kicker">FWL Studios build shop</span><h1>{esc(h1)}</h1><p class="lead">{esc(intro)}</p></div>{search_box()}</div></div></header>
 <main class="shopwrap"><div class="shoplayout">{flt}{grid(builds, static=True, **args)}</div>{HOW}{CUSTOM_CTA}</main>"""
     return path, doc(path, title, desc, body, "shop", [cj, itemlist(builds, h1)], index=len(builds) > 0)
 
@@ -316,7 +396,7 @@ def product_page(b, related):
 <div class="thumbs">{''.join(f'<img src="{esc(u)}" data-full="{esc(u)}" alt="{esc(b["title"])} Minecraft build screenshot {i + 1}" loading="lazy" width="320" height="200">' for i, u in enumerate(imgs))}</div></div>
 <div class="pinfo"><div class="badges">{'<span class="badge sale">Sale!</span>' if sale else ''}{'<span class="badge excl">Exclusive · 1 copy</span>' if b.get('exclusive') else ''}</div>
 <h1>{esc(b['title'])}</h1><p class="by">Premade Minecraft {esc(cat_single.lower())} by <b>{esc(b.get('seller_name') or 'FWL Studios')}</b></p>
-<p class="bigprice">{('<s>' + money(b['compare_price']) + '</s> ') if sale else ''}{money(price)}</p>
+<p class="bigprice" data-price="{price}">{('<s>' + money(b['compare_price']) + '</s> ') if sale else ''}{money(price)}</p>
 <p>{esc(b.get('short_desc') or '')}</p>
 <div class="ctas"><button id="buy-btn" class="btn gold">{'Get it free' if price == 0 else 'Buy now'}</button>{'' if price == 0 else '<button id="add-btn" class="btn line">Add to cart</button>'}</div>
 <div class="trust"><div>⚡ Instant download</div><div>🔒 Secure PayPal checkout</div><div>🧱 Reviewed by FWL Studios</div><div>💬 Help on Discord</div></div>
@@ -382,7 +462,11 @@ def write(path, content):
 
 def main():
     builds = load_builds(load_config())
+    ALL_BUILDS[:] = builds
     live = bool(builds)
+    os.makedirs(os.path.join(OUT, "shop"), exist_ok=True)
+    # Public catalogue for the shop front-end (filters, cart drawer) when Supabase is not connected
+    open(os.path.join(OUT, "shop", "builds.json"), "w", encoding="utf-8").write(json.dumps([public_build(b) for b in builds], ensure_ascii=False))
     urls = []
     write("/shop/", shop_index(builds)); urls.append(("/shop/", "0.9"))
     for kind, mapping, key in [("category", CATS, "category"), ("theme", THEMES, "themes"), ("version", VERSIONS, "versions")]:

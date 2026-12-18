@@ -79,6 +79,16 @@ nav .btn{font-size:13px;padding:10px 16px}
 @keyframes newpulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.newtag{animation:none}}
 .navshop-m{display:none}
+.navdrop{position:relative;display:flex;align-items:center}
+.mega{position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(6px);width:min(760px,92vw);display:grid;grid-template-columns:1fr 210px;gap:12px;background:#121212;border:2px solid #000;box-shadow:0 18px 40px rgba(0,0,0,.6);padding:14px;opacity:0;visibility:hidden;transition:opacity .15s,transform .15s;z-index:60;text-transform:none;letter-spacing:0}
+.navdrop:hover .mega,.navdrop:focus-within .mega{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.mega a{padding:0!important;border:0!important}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mega .mtile{position:relative;display:flex;align-items:flex-end;height:84px;padding:10px!important;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.78)),var(--bg) center/cover;border:2px solid #000!important;color:#fff;text-decoration:none}
+.mtile b{font-size:13px;text-transform:uppercase;letter-spacing:.05em;text-shadow:0 1px 3px #000}.mtile:hover{outline:2px solid var(--gold)}
+.mega .mpromo{grid-row:span 2;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:16px!important;background:var(--gold);color:#1d1c1b!important;text-decoration:none;border:2px solid #000!important}
+.mpromo small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}.mpromo b{font-family:var(--px);font-weight:400;font-size:30px;line-height:1;text-transform:uppercase}.mpromo span{font-size:13px;font-weight:600}
+.mall{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--gold)!important;text-decoration:none}
 @media(max-width:900px){.navshop-m{display:inline-flex;align-items:center;gap:7px;margin-left:auto;margin-right:14px;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#fff}}
 @media(max-width:420px){.brand span{font-size:24px}.navshop-m{margin-right:10px}}
 footer{background:#0f0e0e;border-top:1px solid #000;padding:50px 0 120px;color:var(--dim);font-size:14px}
@@ -481,7 +491,7 @@ html.pc.down .cring i{transform:rotate(45deg) scale(.7)}
 <nav>
   <div class="wrap">
     <a href="#top" class="brand"><img src="/assets/img/c8005a8e4cef.png" alt=""><span>FWL Studios</span></a>
-    <div class="navlinks"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#awards">Awards</a><a href="/shop/" class="navshop">Shop<i class="newtag">New</i></a><a href="/creators" class="navhot" aria-current="page">For creators</a></div>
+    <div class="navlinks"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#awards">Awards</a><span class="navdrop"><a href="/shop/" class="navshop">Shop<i class="newtag">New</i></a><div class="mega" role="menu"><div class="mgrid"><a class="mtile" href="/shop/category/spawn" style="--bg:url(/assets/img/e5af236e6c5c.jpg)"><b>Spawns</b></a><a class="mtile" href="/shop/category/hubs" style="--bg:url(/assets/img/6406dbfeffde.jpg)"><b>Hubs & Lobbies</b></a><a class="mtile" href="/shop/category/survival-smp" style="--bg:url(/assets/img/cfefd3f741df.jpg)"><b>Survival / SMP</b></a><a class="mtile" href="/shop/category/arenas-pvp" style="--bg:url(/assets/img/f94b199bb2e1.jpg)"><b>Arenas & PvP</b></a><a class="mtile" href="/shop/category/minigames" style="--bg:url(/assets/img/53b7a1732be0.jpg)"><b>Minigames</b></a><a class="mtile" href="/shop/category/dungeons" style="--bg:url(/assets/img/1ab307a83322.jpg)"><b>Dungeons</b></a></div><a class="mpromo" href="/shop/"><small>Limited deal</small><b>Buy 3,<br>get 1 free</b><span>The cheapest build in your cart is on us</span></a><a class="mall" href="/shop/">All builds &rsaquo;</a></div></span><a href="/creators" class="navhot" aria-current="page">For creators</a></div>
     <a href="/shop/" class="navshop-m">Shop<i class="newtag">New</i></a>
     <a href="#" data-discord class="btn gold">Claim 50% off</a>
   </div>
