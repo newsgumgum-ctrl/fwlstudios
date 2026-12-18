@@ -59,6 +59,13 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .navlinks a.navhot{color:var(--gold)}
 nav .btn{font-size:13px;padding:10px 16px}
 @media(max-width:900px){.navlinks{display:none}}
+.navlinks a.navshop{color:#fff;display:inline-flex;align-items:center;gap:7px}
+.newtag{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;line-height:1;padding:4px 6px 3px;background:var(--gold);color:#1d1c1b;box-shadow:2px 2px 0 #000;animation:newpulse 2.4s ease-in-out infinite}
+@keyframes newpulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.newtag{animation:none}}
+.navshop-m{display:none}
+@media(max-width:900px){.navshop-m{display:inline-flex;align-items:center;gap:7px;margin-left:auto;margin-right:14px;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#fff}}
+@media(max-width:420px){.brand span{font-size:24px}.navshop-m{margin-right:10px}}
 footer{background:#0f0e0e;border-top:1px solid #000;padding:50px 0 120px;color:var(--dim);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
 footer .links{display:flex;gap:24px;flex-wrap:wrap;text-transform:uppercase;font-weight:700;font-size:12px;letter-spacing:.06em}
@@ -113,7 +120,8 @@ footer a:hover{color:#fff}
 <body>
 <nav><div class="wrap">
   <a href="index.html" class="brand"><img src="/assets/img/c8005a8e4cef.png" alt=""><span>FWL Studios</span></a>
-  <div class="navlinks"><a href="index.html#work">Work</a><a href="index.html#process">How it works</a><a href="index.html#protection">Protection</a><a href="index.html#faq">FAQ</a></div>
+  <div class="navlinks"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#awards">Awards</a><a href="/shop/" class="navshop">Shop<i class="newtag">New</i></a><a href="/creators" class="navhot">For creators</a></div>
+    <a href="/shop/" class="navshop-m">Shop<i class="newtag">New</i></a>
   <a href="https://discord.gg/57sGRQnecb" target="_blank" rel="noopener" data-discord class="btn">Free Quote</a>
 </div></nav>
 <header class="thero"><div class="wrap">

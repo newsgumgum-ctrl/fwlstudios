@@ -99,3 +99,12 @@ for path, url in [("index.html", "/"), ("creators.html", "/creators"), ("terms.h
     if n != s:
         open(path, "w", encoding="utf-8").write(n)
         print("updated", path, len(s), "->", len(n))
+
+
+# /terms-conditions: the URL printed on PayPal invoices. Always a fresh copy of /terms
+# (same text, canonical points to /terms so search engines see one page).
+if os.path.exists("terms.html"):
+    t = open("terms.html", encoding="utf-8").read()
+    t = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="https://fwlstudios.com/terms">', t, count=1)
+    t = t.replace("<title>Terms of Service | FWL Studios</title>", "<title>Terms and Conditions | FWL Studios</title>", 1)
+    open("terms-conditions.html", "w", encoding="utf-8").write(t)

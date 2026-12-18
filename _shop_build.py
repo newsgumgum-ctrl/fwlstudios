@@ -7,7 +7,7 @@ the shop to sitemap.xml and llms.txt. Works (with an empty catalogue) before Sup
 """
 import os, re, sys, json, html, urllib.request, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fwl import SITE, DISCORD, LOGO, NAV, FOOT, ORG, TODAY, esc, img
+from fwl import SITE, DISCORD, LOGO, NAV, NAV_MOBILE, nav_links, FOOT, ORG, TODAY, esc, img
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 
@@ -105,9 +105,9 @@ def money(n):
 
 
 def nav_html(active=""):
-    items = "".join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if active == u else "", t) for u, t in NAV)
+    items = nav_links(active)
     return f"""<nav class="top"><div class="wrap"><a class="brand" href="/"><img src="{LOGO}" alt="FWL Studios logo" width="34" height="34"><span>FWL Studios</span></a>
-<div class="navlinks">{items}</div><div class="navshop"><a class="navcart" href="/cart" aria-label="Cart">Cart<span class="cart-count" hidden>0</span></a><span id="nav-account"><a href="/account" class="navacct">Log in</a></span><a class="btn" href="{DISCORD}" rel="noopener">Get a quote</a></div></div></nav>"""
+<div class="navlinks">{items}</div>{NAV_MOBILE}<div class="navshop"><a class="navcart" href="/cart" aria-label="Cart">Cart<span class="cart-count" hidden>0</span></a><span id="nav-account"><a href="/account" class="navacct">Log in</a></span><a class="btn" href="{DISCORD}" rel="noopener">Get a quote</a></div></div></nav>"""
 
 
 def foot_html():

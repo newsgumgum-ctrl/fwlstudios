@@ -33,8 +33,21 @@ ALT = {
 }
 def img(k): return "/assets/img/" + IMG[k]
 
-NAV = [("/shop/", "Shop"), ("/minecraft-builder-for-hire", "Hire a builder"), ("/premade-minecraft-builds", "Premade builds"),
-       ("/creators", "For creators"), ("/guides", "Guides")]
+# One nav for every page (home, subpages, shop). Shop is flagged as new.
+NAV = [("/#services", "Services"), ("/#work", "Work"), ("/#awards", "Awards"), ("/shop/", "Shop"), ("/creators", "For creators")]
+NEW_TAG = '<i class="newtag">New</i>'
+
+
+def nav_links(active=""):
+    out = []
+    for u, t in NAV:
+        cls = ' class="navshop"' if u == "/shop/" else (' class="navhot"' if u == "/creators" else "")
+        cur = ' aria-current="page"' if active == u else ""
+        out.append('<a href="%s"%s%s>%s%s</a>' % (u, cls, cur, t, NEW_TAG if u == "/shop/" else ""))
+    return "".join(out)
+
+
+NAV_MOBILE = '<a href="/shop/" class="navshop-m">Shop' + NEW_TAG + '</a>'
 
 FOOT = [
     ("Services", [("/minecraft-builder-for-hire", "Minecraft builder for hire"), ("/minecraft-spawn-builds", "Custom spawns & hubs"),
@@ -62,6 +75,13 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;heig
 .navlinks{display:flex;gap:26px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
 .navlinks a{text-decoration:none;color:#e8e8e8;padding:24px 0;border-bottom:3px solid transparent}.navlinks a:hover,.navlinks a[aria-current]{color:#fff;border-bottom-color:var(--gold)}
 @media(max-width:980px){.navlinks{display:none}}
+.navlinks a.navhot{color:var(--gold)}.navlinks a.navshop{color:#fff;display:inline-flex;align-items:center;gap:7px}
+.newtag{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;line-height:1;padding:4px 6px 3px;background:var(--gold);color:#1d1c1b;box-shadow:2px 2px 0 #000;animation:newpulse 2.4s ease-in-out infinite}
+@keyframes newpulse{0%%,100%%{transform:translateY(0)}50%%{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.newtag{animation:none}}
+.navshop-m{display:none}
+@media(max-width:980px){.navshop-m{display:inline-flex;align-items:center;gap:7px;margin-left:auto;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#fff;text-decoration:none}}
+@media(max-width:420px){.brand span{font-size:22px}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.03em;color:#fff;background:var(--blue);padding:15px 24px;text-decoration:none;
 box-shadow:inset 0 -4px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.18)}.btn:hover{background:var(--blue-l)}
 .btn.gold{background:var(--gold);color:#1d1c1b}.btn.gold:hover{background:var(--gold-l)}.btn.line{background:transparent;box-shadow:inset 0 0 0 2px #fff}
@@ -170,7 +190,7 @@ def page(slug, title, desc, h1, kicker, lead, body, crumbs, kind="service", faqs
     if extra_ld: graph.extend(extra_ld)
     crumb_html = '<div class="crumbs"><a href="/">Home</a>' + "".join(
         ' › ' + ('<a href="%s">%s</a>' % (u, esc(n)) if i < len(crumbs) - 1 else esc(n)) for i, (n, u) in enumerate(crumbs)) + "</div>"
-    nav = "".join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if (nav_on or "/" + slug) == u else "", t) for u, t in NAV)
+    nav = nav_links(nav_on or "/" + slug)
     foot = "".join("<div><b>%s</b>%s</div>" % (h, "".join('<a href="%s">%s</a>' % (u, esc(t)) for u, t in ls)) for h, ls in FOOT)
     cta_btns = ('<div class="ctas"><a class="btn gold" href="%s" rel="noopener">Get a free quote</a><a class="btn line" href="/#work">See our work</a></div>' % DISCORD) if ctas else ""
     ml = '<p class="meta">%s</p>' % meta_line if meta_line else ""
@@ -204,7 +224,7 @@ def page(slug, title, desc, h1, kicker, lead, body, crumbs, kind="service", faqs
 </head>
 <body>
 <nav class="top"><div class="wrap"><a class="brand" href="/"><img src="{LOGO}" alt="FWL Studios logo" width="34" height="34"><span>FWL Studios</span></a>
-<div class="navlinks">{nav}</div><a class="btn" href="{DISCORD}" rel="noopener">Get a quote</a></div></nav>
+<div class="navlinks">{nav}</div>{NAV_MOBILE}<a class="btn" href="{DISCORD}" rel="noopener">Get a quote</a></div></nav>
 <header class="hero"><div class="wrap narrow">{crumb_html}<span class="kicker">{kicker}</span><h1>{h1}</h1><p class="lead">{lead}</p>{cta_btns}{ml}</div></header>
 <main class="wrap narrow">
 {hero}
