@@ -12,6 +12,13 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;heig
 .navlinks{display:flex;gap:26px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
 .navlinks a{text-decoration:none;color:#e8e8e8;padding:24px 0;border-bottom:3px solid transparent}.navlinks a:hover,.navlinks a[aria-current]{color:#fff;border-bottom-color:var(--gold)}
 @media(max-width:980px){.navlinks{display:none}}
+.navlinks a.navhot{color:var(--gold)}.navlinks a.navshop{color:#fff;display:inline-flex;align-items:center;gap:7px}
+.newtag{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;line-height:1;padding:4px 6px 3px;background:var(--gold);color:#1d1c1b;box-shadow:2px 2px 0 #000;animation:newpulse 2.4s ease-in-out infinite}
+@keyframes newpulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.newtag{animation:none}}
+.navshop-m{display:none}
+@media(max-width:980px){.navshop-m{display:inline-flex;align-items:center;gap:7px;margin-left:auto;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#fff;text-decoration:none}}
+@media(max-width:420px){.brand span{font-size:22px}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.03em;color:#fff;background:var(--blue);padding:15px 24px;text-decoration:none;
 box-shadow:inset 0 -4px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.18)}.btn:hover{background:var(--blue-l)}
 .btn.gold{background:var(--gold);color:#1d1c1b}.btn.gold:hover{background:var(--gold-l)}.btn.line{background:transparent;box-shadow:inset 0 0 0 2px #fff}
