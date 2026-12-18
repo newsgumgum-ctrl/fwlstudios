@@ -1,5 +1,5 @@
 """Shared template for FWL Studios SEO pages."""
-import json, html
+import json, html, hashlib
 
 SITE = "https://fwlstudios.com"
 DISCORD = "https://discord.gg/57sGRQnecb"
@@ -125,6 +125,8 @@ footer{background:#0f0e0e;border-top:1px solid #000;padding:56px 0 40px;margin-t
 .fcols a{display:block;text-decoration:none;padding:3px 0}.fcols a:hover{color:#fff}
 .fbot{border-top:1px solid #222;margin-top:34px;padding-top:20px}
 """ % FONT
+# Cache-busting version: changes whenever the shared CSS changes, so browsers never keep an old nav style.
+CSS_V = hashlib.md5(CSS.encode("utf-8")).hexdigest()[:8]
 
 
 def esc(s): return html.escape(s, quote=True)
@@ -219,7 +221,7 @@ def page(slug, title, desc, h1, kicker, lead, body, crumbs, kind="service", faqs
 <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v={CSS_V}">
 {ld({"@context": "https://schema.org", "@graph": graph})}
 </head>
 <body>

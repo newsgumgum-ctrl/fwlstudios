@@ -18,7 +18,15 @@ def ld(obj):
     bs = chr(92)  # backslash
     j = j.replace("<", bs + "u003c").replace(">", bs + "u003e").replace("&", bs + "u0026")
     return '<script type="application/ld+json">' + j + "</script>"
-VER = TODAY.replace("-", "")
+# Cache-busting version from the actual file contents (site CSS + shop assets), not a fixed date.
+import hashlib as _hl
+from fwl import CSS as _SITE_CSS
+_h = _hl.md5(_SITE_CSS.encode("utf-8"))
+for _f in ("shop.css", "shop.js", "shop-config.js"):
+    _fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), _f)
+    if os.path.exists(_fp):
+        _h.update(open(_fp, "rb").read())
+VER = _h.hexdigest()[:8]
 
 CATS = {
     "spawn": ("Spawns", "Spawn", "Premade Minecraft Spawns for Sale",
