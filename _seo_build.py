@@ -84,7 +84,7 @@ def seo(path, s, page_url, faq=True):
     # internal links in footer and nav
     s = re.sub(r'(<footer>.*?<div class="links">)', lambda m: m.group(1) + LINKS, s, count=1, flags=re.S)
     if path == "index.html":
-        s = s.replace('<a href="creators.html" class="navhot">', '<a href="/premade-minecraft-builds">Buy builds</a><a href="creators.html" class="navhot">', 1)
+        s = s.replace('<a href="/creators" class="navhot">', '<a href="/premade-minecraft-builds">Buy builds</a><a href="/creators" class="navhot">', 1)
         s = s.replace('<section class="band">', STRIP + '<section class="band">', 1)
     return s
 
